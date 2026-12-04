@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>墨韵诗笺 · 诗词歌赋</title>
+<meta name="description" content="墨韵诗笺 · 诗词歌赋：每日一诗，唐诗宋词元曲与先秦汉魏名篇，含注释、译文、赏析、收藏批注与按诗意配色的诗笺海报。" />
+<meta name="theme-color" content="#f4efe3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23a63f32'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23fdf7ea' font-family='KaiTi,serif'%3E%E9%9F%B5%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --paper:#f4efe3; --paper-hi:#faf6ec; --ink:#26241f; --ink-2:#4b453b;
+    --muted:#8a8172; --line:rgba(60,54,42,.16); --seal:#a63f32;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --kai:"Kaiti SC","STKaiti","KaiTi","楷体",serif;
+    --shadow:0 24px 60px -28px rgba(50,42,28,.45);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:var(--serif); line-height:1.75;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(1100px 520px at 80% -12%, rgba(255,255,255,.85), rgba(255,255,255,0) 62%),
+      radial-gradient(900px 460px at 4% 108%, rgba(190,168,126,.22), rgba(190,168,126,0) 60%),
+      linear-gradient(180deg,#f7f2e6,#f1ead9);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.lock{overflow:hidden}
+  .grain{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.55; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px; position:relative; z-index:1}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,241,231,.86);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex; align-items:center; gap:26px; min-height:78px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; flex:0 0 auto}
+  .seal-sm{
+    width:40px; height:40px; display:grid; place-items:center; flex:0 0 auto;
+    background:var(--seal); color:#fdf7ea; font-family:var(--kai); font-size:23px; line-height:1;
+    border-radius:3px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.28); transform:rotate(-3deg);
+  }
+  .brand-txt{display:flex; flex-direction:column; line-height:1.25}
+  .brand-txt strong{font-family:var(--kai); font-size:20px; letter-spacing:.22em; font-weight:600}
+  .brand-txt em{font-style:normal; font-size:10.5px; letter-spacing:.2em; color:var(--muted); margin-top:2px}
+  .nav{display:flex; gap:4px}
+  .nav-btn{
+    font-family:inherit; font-size:14px; letter-spacing:.12em; color:var(--ink-2); cursor:pointer;
+    background:none; border:0; padding:8px 14px; border-radius:2px; position:relative; transition:.2s;
+  }
+  .nav-btn:hover{color:var(--ink); background:rgba(90,78,56,.06)}
+  .nav-btn.active{color:var(--ink); font-weight:600}
+  .nav-btn.active::after{
+    content:""; position:absolute; left:14px; right:14px; bottom:2px; height:2px; background:var(--seal);
+  }
+  .badge{
+    display:inline-block; min-width:18px; height:18px; line-height:18px; text-align:center;
+    font-size:11px; font-family:var(--serif); border-radius:9px; margin-left:6px;
+    background:rgba(166,63,50,.12); color:var(--seal); padding:0 5px; vertical-align:1px;
+  }
+  .search{
+    margin-left:auto; display:flex; align-items:center; gap:9px; min-width:300px;
+    padding:9px 14px; border:1px solid var(--line); border-radius:999px;
+    background:rgba(255,255,255,.55); transition:.2s;
+  }
+  .search:focus-within{border-color:rgba(166,63,50,.45); background:rgba(255,255,255,.85); box-shadow:0 0 0 3px rgba(166,63,50,.06)}
+  .search-ico{font-size:16px; color:var(--muted); transform:rotate(-15deg)}
+  .search input{
+    flex:1; min-width:0; border:0; background:none; outline:none; color:var(--ink);
+    font-family:inherit; font-size:14px; letter-spacing:.04em;
+  }
+  .search input::placeholder{color:#a79d8b}
+  .search kbd{
+    font-family:var(--serif); font-size:11px; color:var(--muted); border:1px solid var(--line);
+    border-radius:3px; padding:1px 6px; background:rgba(255,255,255,.6);
+  }
+
+  /* ---------- hero : daily poem ---------- */
+  .daily{
+    position:relative; margin:46px 0 60px; padding:46px 50px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+    background:linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.3));
+    border:1px solid var(--line); border-radius:6px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .daily > *{min-width:0}
+  .daily::before{
+    content:""; position:absolute; inset:12px; border:1px solid rgba(90,78,56,.13);
+    border-radius:3px; pointer-events:none;
+  }
+  .daily::after{
+    content:"詩"; position:absolute; right:-64px; bottom:-180px; pointer-events:none;
+    font-family:var(--kai); font-size:400px; line-height:1; color:rgba(70,58,36,.045);
+  }
+  .daily.swap .daily-copy, .daily.swap .daily-poem{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  .daily-copy{position:relative; z-index:2; animation:rise .55s both}
+  .kicker{
+    display:flex; align-items:center; gap:9px; margin-bottom:16px;
+    font-size:11.5px; letter-spacing:.3em; color:var(--seal);
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--seal)}
+  .daily h1{
+    margin:0 0 8px; font-family:var(--kai); font-weight:600;
+    font-size:clamp(30px,3.4vw,42px); letter-spacing:.1em; line-height:1.35;
+  }
+  .d-meta{margin:0 0 18px; font-size:13.5px; letter-spacing:.16em; color:var(--muted)}
+  .d-ex{
+    margin:0 0 26px; max-width:26em; font-family:var(--kai); font-size:16.5px;
+    letter-spacing:.06em; line-height:2.05; color:var(--ink-2);
+  }
+  .d-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .btn{
+    font-family:inherit; font-size:13.5px; letter-spacing:.1em; color:var(--ink);
+    padding:10px 21px; border:1px solid rgba(60,52,38,.34); border-radius:2px;
+    background:transparent; cursor:pointer; transition:.2s; text-decoration:none; display:inline-block;
+  }
+  .btn:hover{background:rgba(60,52,38,.07)}
+  .btn.primary{background:var(--ink); color:#f8f3e7; border-color:var(--ink)}
+  .btn.primary:hover{background:#3a352c}
+  .btn.fav-on{color:var(--seal); border-color:rgba(166,63,50,.45); background:rgba(166,63,50,.05)}
+  .btn.ghost{border-color:transparent; color:var(--muted)}
+  .btn.ghost:hover{color:var(--ink); background:rgba(60,52,38,.06)}
+  .daily-poem{position:relative; z-index:2; display:flex; justify-content:flex-end; align-items:center; min-height:280px; overflow:hidden; min-width:0}
+  .vpoem{
+    writing-mode:vertical-rl; text-orientation:upright;
+    font-family:var(--kai); font-size:20px; letter-spacing:.16em;
+    color:#1e1c18; max-height:330px; max-width:100%; overflow:hidden;
+  }
+  .vline{margin-left:.95em}
+  .vline:first-child{margin-left:0}
+  .vgap{margin-left:2em}
+  .vauthor{
+    margin-left:1.6em; font-size:.62em; letter-spacing:.14em; color:var(--muted);
+    align-self:flex-start; padding-top:.4em;
+  }
+
+  /* ---------- library ---------- */
+  .lib-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:20px}
+  .h2{
+    margin:0; font-family:var(--kai); font-size:26px; font-weight:600; letter-spacing:.2em;
+    display:flex; align-items:center;
+  }
+  .h2::before{content:""; width:4px; height:20px; background:var(--seal); margin-right:13px; border-radius:1px}
+  .sub{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.08em}
+  .sub b{font-family:var(--kai); font-size:15px; color:var(--ink-2); font-weight:600}
+  .filters{
+    display:flex; flex-direction:column; gap:13px; padding:20px 24px; margin-bottom:24px;
+    border:1px solid var(--line); border-radius:4px; background:rgba(255,255,255,.38);
+  }
+  .frow{display:flex; align-items:center; gap:16px; min-height:30px}
+  .flabel{flex:0 0 auto; font-size:11.5px; letter-spacing:.26em; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family:inherit; font-size:13px; letter-spacing:.08em; color:var(--ink-2); cursor:pointer;
+    padding:4px 14px; border-radius:999px; border:1px solid transparent;
+    background:rgba(90,78,56,.07); transition:.18s;
+  }
+  .chip:hover{background:rgba(90,78,56,.14)}
+  .chip.on{background:var(--ink); color:#f8f3e7; border-color:var(--ink)}
+  select{
+    font-family:inherit; font-size:13px; color:var(--ink-2); letter-spacing:.06em;
+    padding:6px 12px; border:1px solid var(--line); border-radius:2px;
+    background:rgba(255,255,255,.6); outline:none; cursor:pointer; max-width:200px;
+  }
+  select:focus{border-color:rgba(166,63,50,.45)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:18px}
+  .card{
+    position:relative; display:flex; flex-direction:column; padding:20px 22px 18px; cursor:pointer;
+    background:rgba(255,255,255,.46); border:1px solid var(--line); border-radius:3px;
+    transition:transform .25s, box-shadow .25s, background .25s, border-color .25s;
+    outline:none;
+  }
+  .card:hover, .card:focus-visible{
+    transform:translateY(-4px); background:rgba(255,255,255,.82);
+    border-color:rgba(166,63,50,.28); box-shadow:0 20px 44px -26px rgba(50,42,28,.5);
+  }
+  .c-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .tag{
+    font-size:11px; letter-spacing:.14em; color:var(--muted);
+    border:1px solid rgba(90,78,56,.2); padding:2px 8px; border-radius:2px; white-space:nowrap;
+  }
+  .heart{
+    font-family:var(--serif); font-size:17px; line-height:1; color:#b6ac99; background:none;
+    border:0; padding:2px 2px 4px; cursor:pointer; transition:.2s;
+  }
+  .heart:hover{color:var(--seal); transform:scale(1.12)}
+  .heart.on{color:var(--seal)}
+  .c-title{margin:0 0 4px; font-family:var(--kai); font-size:21px; font-weight:600; letter-spacing:.06em; line-height:1.4}
+  .c-meta{margin:0 0 12px; font-size:12.5px; letter-spacing:.1em; color:var(--muted)}
+  .c-ex{
+    margin:0 0 16px; font-family:var(--kai); font-size:14.5px; line-height:1.9; color:var(--ink-2);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .c-foot{margin:auto 0 0; font-size:11.5px; letter-spacing:.08em; color:#a29884}
+  mark{background:rgba(200,150,60,.3); color:inherit; padding:0 1px; border-radius:1px}
+
+  .empty{
+    display:flex; flex-direction:column; align-items:center; gap:8px; padding:64px 20px;
+    border:1px dashed rgba(90,78,56,.25); border-radius:4px; text-align:center;
+  }
+  .empty-glyph{
+    font-family:var(--kai); font-size:64px; line-height:1; color:rgba(90,78,56,.18);
+    margin-bottom:8px;
+  }
+  .empty p{margin:0; font-size:14px; letter-spacing:.08em}
+  .empty .muted{font-size:12.5px; color:var(--muted); max-width:32em; line-height:1.9}
+  .empty .btn{margin-top:10px}
+
+  footer{
+    margin:80px 0 40px; padding-top:22px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:11.5px; letter-spacing:.14em; color:var(--muted);
+  }
+
+  /* ---------- overlays ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+    padding:26px; background:rgba(33,29,23,.46);
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+    animation:fade .22s both;
+  }
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  .sheet{
+    position:relative; width:min(780px,100%); max-height:90vh; overflow:auto;
+    padding:50px 56px 44px; border-radius:4px; border:1px solid rgba(90,78,56,.3);
+    background:linear-gradient(180deg,#faf5e9,#f3ecdb);
+    box-shadow:0 46px 100px -34px rgba(0,0,0,.55);
+    animation:sheetIn .3s cubic-bezier(.2,.75,.3,1) both;
+    -webkit-overflow-scrolling:touch;
+  }
+  @keyframes sheetIn{from{opacity:0; transform:translateY(16px) scale(.99)} to{opacity:1; transform:none}}
+  .close{
+    position:absolute; top:14px; right:14px; width:34px; height:34px; line-height:1;
+    display:grid; place-items:center; font-size:15px; color:var(--muted); cursor:pointer;
+    background:none; border:0; border-radius:50%; transition:.2s; z-index:3;
+  }
+  .close:hover{color:var(--ink); background:rgba(60,52,38,.08)}
+  .s-genre{margin:0 0 12px; text-align:center; font-size:11.5px; letter-spacing:.3em; color:var(--seal)}
+  .sheet h2{margin:0 0 10px; text-align:center; font-family:var(--kai); font-size:34px; font-weight:600; letter-spacing:.1em}
+  .s-meta{margin:0 0 28px; text-align:center; font-size:12.5px; letter-spacing:.18em; color:var(--muted)}
+  .s-pre{
+    margin:-10px auto 22px; max-width:34em; text-align:center; font-family:var(--kai);
+    font-size:13.5px; line-height:1.9; color:var(--muted); letter-spacing:.04em;
+  }
+  .s-body{text-align:center; font-family:var(--kai); font-size:20px; letter-spacing:.08em; line-height:2; margin-bottom:24px}
+  .pline{margin:0}
+  .stanza-gap{height:14px}
+  .s-actions{display:flex; justify-content:center; gap:10px; margin-bottom:8px}
+  .s-rule{height:1px; background:var(--line); margin:30px 0 26px; position:relative}
+  .s-rule::after{
+    content:"❖"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:inherit; color:var(--muted); font-size:11px; padding:0 10px;
+    background:#f7f1e3;
+  }
+  .blk{margin-bottom:24px}
+  .blk-title{
+    margin:0 0 10px; font-family:var(--kai); font-size:13px; font-weight:600;
+    letter-spacing:.34em; color:var(--ink-2); display:flex; align-items:center; gap:10px;
+  }
+  .blk-title::after{content:""; flex:1; height:1px; background:rgba(90,78,56,.14)}
+  .blk-p{
+    margin:0; font-size:14.5px; line-height:2.05; color:var(--ink-2);
+    text-align:justify; letter-spacing:.02em;
+  }
+  .notes{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px}
+  .notes li{display:flex; gap:12px; font-size:13.5px; line-height:1.95; color:var(--ink-2)}
+  .nw{
+    flex:0 0 auto; min-width:44px; color:var(--seal); font-family:var(--kai);
+    font-size:15px; letter-spacing:.04em;
+  }
+  .nm{flex:1}
+  .own{position:relative; padding-right:74px}
+  textarea{
+    width:100%; resize:vertical; min-height:82px; padding:12px 14px;
+    font-family:var(--kai); font-size:14.5px; line-height:1.9; color:var(--ink);
+    background:rgba(255,255,255,.55); border:1px solid var(--line); border-radius:2px; outline:none;
+  }
+  textarea:focus{border-color:rgba(166,63,50,.4); background:rgba(255,255,255,.85)}
+  textarea::placeholder{color:#a89e8b; font-size:13px}
+  .saved{
+    position:absolute; top:30px; right:0; font-size:11px; letter-spacing:.14em;
+    color:var(--seal); opacity:0; transition:.35s;
+  }
+  .saved.show{opacity:.85}
+  .seal{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--seal); color:#fdf7ea; font-family:var(--kai);
+    border-radius:3px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);
+    line-height:1.15; letter-spacing:.02em; transform:rotate(-3deg);
+  }
+  .seal.big{
+    position:absolute; right:50px; bottom:44px; width:54px; height:54px; font-size:19px; opacity:.92;
+  }
+
+  .poster-card{
+    width:min(540px,100%); max-height:92vh; overflow:auto; padding:16px 16px 18px;
+    background:var(--paper-hi); border:1px solid rgba(90,78,56,.3); border-radius:4px;
+    box-shadow:0 46px 100px -34px rgba(0,0,0,.55); animation:sheetIn .3s both;
+  }
+  .poster-top{display:flex; align-items:center; justify-content:space-between; padding:2px 4px 12px}
+  .poster-top span{font-size:12px; letter-spacing:.28em; color:var(--muted)}
+  .poster-top .close{position:static}
+  .poster-frame{display:flex; justify-content:center; background:rgba(90,78,56,.05); border:1px solid var(--line); padding:8px}
+  .poster-frame img{max-width:100%; max-height:60vh; display:block; box-shadow:0 10px 26px -14px rgba(50,42,28,.6)}
+  .poster-btns{display:flex; gap:10px; justify-content:center; padding-top:16px}
+
+  @media (max-width:920px){
+    .daily{grid-template-columns:1fr; gap:26px; padding:34px 30px}
+    .daily-poem{justify-content:center; align-items:flex-start; min-height:auto; margin-top:4px}
+    .vpoem{max-height:290px; font-size:17px}
+    .d-ex{display:none}
+    .search{min-width:200px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .bar{flex-wrap:wrap; gap:10px; padding:12px 0; min-height:0}
+    .brand-txt em{display:none}
+    .nav{margin-left:auto}
+    .nav-btn{padding:6px 9px; font-size:13px}
+    .search{order:3; width:100%; margin-left:0; min-width:0}
+    .daily{margin:22px 0 36px; padding:28px 20px}
+    .daily::after{font-size:280px; bottom:-70px}
+    .d-ex{font-size:15.5px}
+    .frow{flex-direction:column; align-items:flex-start; gap:8px}
+    .filters{padding:16px; gap:16px}
+    .grid{grid-template-columns:1fr 1fr; gap:12px}
+    .card{padding:14px 14px 12px}
+    .c-title{font-size:17px}
+    .c-ex{font-size:13px; -webkit-line-clamp:2}
+    .lib-head{margin-bottom:14px}
+    .h2{font-size:22px}
+    .overlay{padding:0; align-items:stretch}
+    .sheet{width:100%; max-height:100vh; height:100%; border-radius:0; padding:44px 22px 40px; border:0}
+    .sheet h2{font-size:27px}
+    .s-body{font-size:18px; line-height:1.95}
+    .s-actions{margin:6px 0 4px}
+    .own{padding-right:0}
+    .seal.big{position:static; margin:6px 0 0 auto; width:48px; height:48px; font-size:17px}
+    footer{margin:52px 0 28px; flex-direction:column; gap:6px}
+  }
+  @media (max-width:520px){
+    .daily{padding:24px 18px}
+    .daily::after{font-size:230px; bottom:-60px}
+    .d-meta{margin-bottom:12px}
+  }
+  @media (max-width:430px){
+    .grid{grid-template-columns:1fr}
+    .c-title{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#" data-nav="library" aria-label="墨韵诗笺 首页">
+      <span class="seal-sm" aria-hidden="true">韵</span>
+      <span class="brand-txt"><strong>墨韵诗笺</strong><em>诗词歌赋 · 一日一读</em></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-btn active" data-nav="library">诗词库</button>
+      <button class="nav-btn" data-nav="favorites">我的收藏<span class="badge" id="fav-count">0</span></button>
+    </nav>
+    <label class="search">
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" placeholder="搜索诗题、作者或诗句…" autocomplete="off" aria-label="搜索诗词" />
+      <kbd>/</kbd>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-library">
+    <section class="daily" id="daily" aria-label="每日一诗">
+      <div class="daily-copy">
+        <div class="kicker"><span class="dot"></span>每日一诗 · <span id="d-date"></span></div>
+        <h1 id="d-title"></h1>
+        <p class="d-meta" id="d-meta"></p>
+        <p class="d-ex" id="d-ex"></p>
+        <div class="d-actions">
+          <button class="btn primary" id="d-read">读全篇</button>
+          <button class="btn" id="d-fav">收藏 ♡</button>
+          <button class="btn ghost" id="d-shuffle">换一首</button>
+        </div>
+      </div>
+      <div class="daily-poem">
+        <div class="vpoem" id="d-poem" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="library" aria-label="诗词库">
+      <div class="lib-head">
+        <h2 class="h2">诗词库</h2>
+        <p class="sub">共 <b id="count">0</b> / <span id="total">0</span> 首 · 注释 · 译文 · 赏析</p>
+      </div>
+      <div class="filters">
+        <div class="frow"><span class="flabel">朝代</span><div class="chips" id="dyn-chips"></div></div>
+        <div class="frow"><span class="flabel">体裁</span><div class="chips" id="gen-chips"></div></div>
+        <div class="frow"><span class="flabel">作者</span><select id="author" aria-label="按作者筛选"></select></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-glyph" aria-hidden="true">寻</div>
+        <p>没有找到相符的诗篇</p>
+        <p class="muted">试试更短的关键词，或换一个朝代、体裁与作者。</p>
+        <button class="btn" id="clear-filters">清除筛选条件</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="view-favorites" hidden>
+    <div class="lib-head">
+      <h2 class="h2">我的收藏</h2>
+      <p class="sub">共 <b id="fav-total">0</b> 首 · 批注保存在本机浏览器</p>
+    </div>
+    <div class="grid" id="fav-grid"></div>
+    <div class="empty" id="fav-empty" hidden>
+      <div class="empty-glyph" aria-hidden="true">藏</div>
+      <p>还没有收藏的诗篇</p>
+      <p class="muted">在诗词库里点一下 ♡ 即可收藏；点开任意一首，还能写下自己的批注。</p>
+      <button class="btn primary" data-goto="library">去诗词库看看</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>墨韵诗笺 · 诗词歌赋</span>
+    <span>收藏与批注仅存于本机浏览器 · 双击选中即可复制诗句</span>
+  </footer>
+</main>
+
+<!-- 诗篇详情 -->
+<div class="overlay" id="overlay" hidden>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title">
+    <button class="close" id="s-close" aria-label="关闭">✕</button>
+    <p class="s-genre" id="s-genre"></p>
+    <h2 id="s-title"></h2>
+    <p class="s-meta" id="s-meta"></p>
+    <p class="s-pre" id="s-pre" hidden></p>
+    <div class="s-body" id="s-body"></div>
+    <div class="s-actions">
+      <button class="btn" id="s-fav">收藏 ♡</button>
+      <button class="btn" id="s-poster">生成诗笺</button>
+    </div>
+    <div class="s-rule"></div>
+    <section class="blk">
+      <h3 class="blk-title">注 释</h3>
+      <ul class="notes" id="s-notes"></ul>
+    </section>
+    <section class="blk">
+      <h3 class="blk-title">译 文</h3>
+      <p class="blk-p" id="s-trans"></p>
+    </section>
+    <section class="blk">
+      <h3 class="blk-title">赏 析</h3>
+      <p class="blk-p" id="s-appr"></p>
+    </section>
+    <section class="blk own">
+      <h3 class="blk-title">我的批注</h3>
+      <textarea id="s-note" rows="3" placeholder="写下你与这首诗的相遇…（自动保存在本机浏览器）"></textarea>
+      <span class="saved" id="s-saved">已保存</span>
+    </section>
+    <div class="seal big" aria-hidden="true"><span>墨</span><span>韵</span></div>
+  </article>
+</div>
+
+<!-- 诗笺海报 -->
+<div class="overlay" id="poster-overlay" hidden>
+  <div class="poster-card" role="dialog" aria-modal="true" aria-label="诗笺预览">
+    <div class="poster-top">
+      <span>诗 笺 预 览</span>
+      <button class="close" id="p-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="poster-frame"><img id="p-img" alt="诗笺图片" /></div>
+    <div class="poster-btns">
+      <a class="btn primary" id="p-dl" download="诗笺.png">下载图片</a>
+      <button class="btn" id="p-back">返回</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const POEMS = [/*__POEMS__*/];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const LS_FAV = 'moyun:favs', LS_NOTE = 'moyun:notes';
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let favs = new Set(load(LS_FAV, []));
+let notes = load(LS_NOTE, {});
+const DYN_ORDER = ['先秦', '汉', '魏', '晋', '唐', '五代', '宋', '元', '清'];
+const state = { q: '', dyn: '全部', gen: '全部', author: '全部' };
+let dailyId = null, current = null, noteTimer = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function hl(text) {
+  const q = state.q.trim();
+  if (!q) return esc(text);
+  const t = String(text), low = t.toLowerCase(), ql = q.toLowerCase();
+  let out = '', i = 0;
+  while (i < t.length) {
+    const j = low.indexOf(ql, i);
+    if (j < 0) { out += esc(t.slice(i)); break; }
+    out += esc(t.slice(i, j)) + '<mark>' + esc(t.slice(j, j + q.length)) + '</mark>';
+    i = j + q.length;
+  }
+  return out;
+}
+
+/* ---------- filters ---------- */
+function buildFilters() {
+  const dyns = DYN_ORDER.filter(d => POEMS.some(p => p.dynasty === d));
+  $('#dyn-chips').innerHTML = ['全部', ...dyns].map(d =>
+    `<button class="chip${state.dyn === d ? ' on' : ''}" data-dyn="${d}">${d}</button>`).join('');
+  $('#gen-chips').innerHTML = ['全部', '诗', '词', '曲'].map(g =>
+    `<button class="chip${state.gen === g ? ' on' : ''}" data-gen="${g}">${g}</button>`).join('');
+  const authors = [...new Set(POEMS.map(p => p.author))].sort((a, b) => a.localeCompare(b, 'zh'));
+  $('#author').innerHTML = ['全部', ...authors].map(a =>
+    `<option value="${esc(a)}"${state.author === a ? ' selected' : ''}>${esc(a)}</option>`).join('');
+  $('#total').textContent = POEMS.length;
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return POEMS.filter(p => {
+    if (state.dyn !== '全部' && p.dynasty !== state.dyn) return false;
+    if (state.gen !== '全部' && p.genre !== state.gen) return false;
+    if (state.author !== '全部' && p.author !== state.author) return false;
+    if (q) {
+      const hay = [p.title, p.author, p.dynasty, p.form, p.tags.join(''), p.lines.join(''), p.trans, p.appreciation].join('').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function cardHTML(p) {
+  const on = favs.has(p.id);
+  const ex = p.lines.filter(Boolean).slice(0, 2).join('　');
+  return `<article class="card" data-id="${p.id}" tabindex="0" role="button" aria-label="阅读《${esc(p.title)}》">
+    <div class="c-head">
+      <span class="tag">${p.genre} · ${esc(p.form)}</span>
+      <button class="heart${on ? ' on' : ''}" data-fav="${p.id}" aria-label="收藏" aria-pressed="${on}">${on ? '♥' : '♡'}</button>
+    </div>
+    <h3 class="c-title">${hl(p.title)}</h3>
+    <p class="c-meta">${p.dynasty} · ${hl(p.author)}</p>
+    <p class="c-ex">${hl(ex)}</p>
+    <p class="c-foot">${p.tags.map(t => '#' + esc(t)).join(' ')}</p>
+  </article>`;
+}
+
+function renderList() {
+  const list = filtered();
+  $('#grid').innerHTML = list.map(cardHTML).join('');
+  $('#count').textContent = list.length;
+  $('#empty').hidden = list.length > 0;
+  $('#grid').hidden = list.length === 0;
+}
+
+function renderFavs() {
+  const list = POEMS.filter(p => favs.has(p.id));
+  $('#fav-grid').innerHTML = list.map(cardHTML).join('');
+  $('#fav-total').textContent = list.length;
+  $('#fav-empty').hidden = list.length > 0;
+  $('#fav-grid').hidden = list.length === 0;
+  $('#fav-count').textContent = favs.size;
+  syncHearts();
+}
+
+function syncHearts() {
+  $$('.heart[data-fav]').forEach(b => {
+    const on = favs.has(b.dataset.fav);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '♥' : '♡';
+  });
+}
+
+/* ---------- daily ---------- */
+function dayIndex() {
+  const d = new Date();
+  return (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % POEMS.length;
+}
+
+function syncDailyFav() {
+  const b = $('#d-fav');
+  const on = !!dailyId && favs.has(dailyId);
+  b.textContent = on ? '已收藏 ♥' : '收藏 ♡';
+  b.classList.toggle('fav-on', on);
+}
+
+function fitDailyPoem(el) {
+  const mh = parseFloat(getComputedStyle(el).maxHeight);
+  const maxW = el.parentNode.clientWidth;
+  const maxH = isNaN(mh) ? 330 : mh;
+  let fs = parseFloat(getComputedStyle(el).fontSize) || 19;
+  let guard = 46;
+  while (guard-- > 0 && fs > 10 && (el.scrollWidth > maxW || el.scrollHeight > maxH)) {
+    fs -= 0.5;
+    el.style.fontSize = fs + 'px';
+  }
+}
+
+function renderDaily(id) {
+  const p = POEMS.find(x => x.id === id) || POEMS[dayIndex()];
+  dailyId = p.id;
+  const d = new Date();
+  $('#d-date').textContent = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 · 星期${'日一二三四五六'[d.getDay()]}`;
+  $('#d-title').textContent = p.title;
+  $('#d-meta').textContent = `${p.dynasty} · ${p.author} · ${p.genre === '诗' ? p.form : p.genre}`;
+  $('#d-ex').textContent = p.lines.filter(Boolean).slice(0, 3).join('　');
+  let lines = p.lines.filter(Boolean);
+  const vw = window.innerWidth;
+  const maxCols = vw < 520 ? 8 : (vw < 760 ? 9 : 12);
+  if (lines.length > maxCols) lines = lines.slice(0, maxCols - 1).concat('……');
+  const maxLen = Math.max(...lines.map(l => l.length));
+  const el = $('#d-poem');
+  const avail = el.parentNode.clientWidth || 520;
+  const guess = Math.floor(avail / ((lines.length + 1) * 1.18));
+  el.style.fontSize = Math.max(12, Math.min(21, guess)) + 'px';
+  let html = '';
+  lines.forEach((l, i) => {
+    if (p.split && i === p.split) html += '<div class="vline vgap"></div>';
+    html += `<div class="vline">${esc(l)}</div>`;
+  });
+  html += `<div class="vauthor">${esc(p.author)}</div>`;
+  el.innerHTML = html;
+  fitDailyPoem(el);
+  syncDailyFav();
+  const card = $('#daily');
+  card.classList.remove('swap');
+  void card.offsetWidth;
+  card.classList.add('swap');
+}
+
+function shuffleDaily() {
+  if (POEMS.length < 2) return;
+  let i = Math.floor(Math.random() * POEMS.length);
+  if (POEMS[i].id === dailyId) i = (i + 1) % POEMS.length;
+  renderDaily(POEMS[i].id);
+}
+
+/* ---------- detail ---------- */
+function openDetail(id) {
+  const p = POEMS.find(x => x.id === id);
+  if (!p) return;
+  current = p;
+  $('#s-genre').textContent = `${p.genre} · ${p.form}`;
+  $('#s-title').textContent = p.title;
+  $('#s-meta').textContent = `${p.dynasty} · ${p.author}${p.tags.length ? '　·　' + p.tags.join(' / ') : ''}`;
+  $('#s-pre').textContent = p.pre || '';
+  $('#s-pre').hidden = !p.pre;
+  let body = '';
+  p.lines.forEach((l, i) => {
+    if (p.split && i === p.split) body += '<div class="stanza-gap"></div>';
+    body += `<p class="pline">${esc(l)}</p>`;
+  });
+  $('#s-body').innerHTML = body;
+  $('#s-notes').innerHTML = p.notes.map(([w, m]) =>
+    `<li><span class="nw">${esc(w)}</span><span class="nm">${esc(m)}</span></li>`).join('');
+  $('#s-trans').textContent = p.trans;
+  $('#s-appr').textContent = p.appreciation;
+  $('#s-note').value = notes[p.id] || '';
+  $('#s-saved').classList.remove('show');
+  syncSheetFav();
+  const ov = $('#overlay');
+  ov.hidden = false;
+  $('.sheet').scrollTop = 0;
+  syncLock();
+  setTimeout(() => $('#s-close').focus(), 30);
+}
+
+function syncSheetFav() {
+  const b = $('#s-fav');
+  if (!current) return;
+  const on = favs.has(current.id);
+  b.textContent = on ? '已收藏 ♥' : '收藏 ♡';
+  b.classList.toggle('fav-on', on);
+}
+
+function closeOverlay(el) {
+  el.hidden = true;
+  syncLock();
+}
+
+function syncLock() {
+  const any = !$('#overlay').hidden || !$('#poster-overlay').hidden;
+  document.body.classList.toggle('lock', any);
+}
+
+function toggleFav(id) {
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  save(LS_FAV, [...favs]);
+  syncHearts();
+  syncDailyFav();
+  syncSheetFav();
+  renderFavs();
+}
+
+/* ---------- poster ---------- */
+const POSTER_THEMES = {
+  ink:       { paper: '#f5efe6', ink: '#26231d', muted: '#7c7364', wash: ['rgba(122,112,94,.16)', 'rgba(70,62,50,.05)'], top: 'clouds', bottom: 'water', back: 'ridge' },
+  moon:      { paper: '#eef1f4', ink: '#20262e', muted: '#6b7480', wash: ['rgba(118,144,176,.30)', 'rgba(70,90,116,.07)'], top: 'moon', bottom: 'water', back: 'ridge' },
+  mountain:  { paper: '#eff2e9', ink: '#1e2822', muted: '#6b7568', wash: ['rgba(108,134,106,.28)', 'rgba(64,84,66,.06)'], top: 'clouds', bottom: 'mist', back: 'ridge' },
+  water:     { paper: '#eef2f0', ink: '#1f2a28', muted: '#6c7a74', wash: ['rgba(104,140,138,.30)', 'rgba(60,84,84,.06)'], top: 'geese', bottom: 'reeds', back: 'waves' },
+  sea:       { paper: '#e9eef0', ink: '#1c2428', muted: '#657375', wash: ['rgba(88,120,132,.34)', 'rgba(50,70,80,.09)'], top: 'moon', bottom: 'waves', back: 'waves' },
+  frontier:  { paper: '#f5edda', ink: '#3a2f21', muted: '#857557', wash: ['rgba(190,150,88,.32)', 'rgba(120,90,48,.09)'], top: 'geese', bottom: 'dunes', back: 'dunes' },
+  farewell:  { paper: '#f1efe9', ink: '#2c3034', muted: '#77807f', wash: ['rgba(122,134,132,.26)', 'rgba(70,80,82,.07)'], top: 'willow', bottom: 'water', back: 'rain' },
+  spring:    { paper: '#f8f1e9', ink: '#3a2c2c', muted: '#8a7671', wash: ['rgba(206,150,150,.26)', 'rgba(140,96,96,.06)'], top: 'peach', bottom: 'petals', back: 'ridge' },
+  plum:      { paper: '#f6f3ec', ink: '#24272a', muted: '#77786f', wash: ['rgba(130,140,130,.18)', 'rgba(70,78,70,.05)'], top: 'plum', bottom: 'snow', back: 'ridge' },
+  autumn:    { paper: '#f4ecdf', ink: '#32281e', muted: '#847357', wash: ['rgba(184,146,92,.28)', 'rgba(110,80,44,.07)'], top: 'maple', bottom: 'water', back: 'ridge' },
+  heroic:    { paper: '#f0ebe0', ink: '#1f1d1a', muted: '#7a7163', wash: ['rgba(96,88,78,.30)', 'rgba(150,120,70,.12)'], top: 'clouds', bottom: 'waves', back: 'cliff' },
+  warm:      { paper: '#f6f1e2', ink: '#2c281f', muted: '#847a63', wash: ['rgba(178,164,110,.24)', 'rgba(110,100,60,.06)'], top: 'clouds', bottom: 'mist', back: 'hill' }
+};
+
+const POSTER_MAP = {
+  jingyesi: 'moon', fengqiaoyebo: 'moon', shuidiaogetou: 'moon', jiangchengzi: 'moon', changxiangsi: 'moon',
+  wanglushanpubu: 'mountain', wangyue: 'mountain', shanjuqiuming: 'mountain', dengguanquelou: 'mountain',
+  zaofabaidicheng: 'mountain', luzhai: 'mountain', dingfengbo: 'mountain', xijiangyue: 'mountain',
+  tianjingsha_chun: 'spring', yinjiu: 'mountain',
+  guanju: 'water', jianjia: 'water',
+  liangzhouci_wangzhihuan: 'frontier', chusai: 'frontier', manjianghong: 'frontier', pozhenzi: 'frontier', sumuzhe: 'frontier',
+  guancanghai: 'sea',
+  yulinling: 'farewell', songyuaner: 'farewell', huanghelousong: 'farewell', yeyujibei: 'farewell',
+  qingming: 'farewell', sikuaiyu: 'farewell', yijianmei: 'farewell', shengshengman: 'farewell',
+  chunxiao: 'spring', rumengling: 'spring', qingyuan: 'spring', queqiaoxian: 'spring',
+  busuanzi_yongmei: 'plum', xiangsi: 'plum', jihaizashi: 'plum',
+  denggao: 'autumn', jinse: 'autumn', tianjingsha_qiusi: 'autumn', chunwang: 'autumn', changgexing: 'autumn',
+  youzhiyin: 'warm',
+  niannujiaochibi: 'heroic', shanpoyang_tongguan: 'heroic'
+};
+
+function posterTheme(p) {
+  const key = POSTER_MAP[p.id] || 'ink';
+  return Object.assign({ key: key }, POSTER_THEMES[key] || POSTER_THEMES.ink);
+}
+
+/* ---------- ink primitives ---------- */
+function pRidge(c, x0, x1, baseY, amp, color, alpha, phase) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color; c.beginPath();
+  c.moveTo(x0, baseY + amp * 2.6);
+  const n = 10;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const x = x0 + (x1 - x0) * t;
+    const peak = Math.sin(t * 3.4 + phase) * .5 + Math.sin(t * 7.8 + phase * 1.7) * .3 + Math.sin(t * 14.5 + phase) * .12;
+    c.lineTo(x, baseY - amp * (.72 + peak * .5));
+  }
+  c.lineTo(x1, baseY + amp * 2.6); c.closePath(); c.fill(); c.restore();
+}
+
+function pHill(c, x0, x1, baseY, h, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color; c.beginPath();
+  c.moveTo(x0, baseY);
+  c.bezierCurveTo(x0 + (x1 - x0) * .28, baseY - h, x0 + (x1 - x0) * .6, baseY - h * .82, x1, baseY);
+  c.closePath(); c.fill(); c.restore();
+}
+
+function pMoon(c, x, y, r) {
+  c.save();
+  let g = c.createRadialGradient(x, y, r * .5, x, y, r * 4.8);
+  g.addColorStop(0, 'rgba(255,251,234,.55)');
+  g.addColorStop(.45, 'rgba(255,250,230,.15)');
+  g.addColorStop(1, 'rgba(255,250,230,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 4.8, 0, Math.PI * 2); c.fill();
+  g = c.createRadialGradient(x - r * .34, y - r * .34, r * .08, x, y, r);
+  g.addColorStop(0, '#fffef9');
+  g.addColorStop(.72, '#fdf8e8');
+  g.addColorStop(1, 'rgba(250,244,226,.62)');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+function pClouds(c, x, y, w, color, alpha) {
+  c.save();
+  const soft = [[.2, 0, .3, .10], [.5, -6, .36, .12], [.78, 4, .26, .08]];
+  soft.forEach(function (p) {
+    const rg = c.createRadialGradient(x + w * p[0], y + p[1], 2, x + w * p[0], y + p[1], w * p[2]);
+    rg.addColorStop(0, 'rgba(255,255,255,.55)');
+    rg.addColorStop(.7, 'rgba(255,255,255,.16)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = rg;
+    c.beginPath();
+    c.ellipse(x + w * p[0], y + p[1], w * p[2], w * p[3] * 1.9, 0, 0, Math.PI * 2);
+    c.fill();
+  });
+  c.globalAlpha = alpha * .75;
+  c.strokeStyle = color;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(x + w * .04, y + w * .05);
+  c.bezierCurveTo(x + w * .2, y - w * .04, x + w * .36, y + w * .08, x + w * .54, y + w * .03);
+  c.stroke();
+  c.beginPath();
+  c.moveTo(x + w * .12, y + w * .09);
+  c.bezierCurveTo(x + w * .24, y + w * .03, x + w * .3, y + w * .12, x + w * .42, y + w * .09);
+  c.stroke();
+  c.restore();
+}
+
+function pWater(c, x0, x1, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    const yy = y + i * 13;
+    c.globalAlpha = alpha * (.85 - i * .09);
+    c.lineWidth = 2.2 - i * .18;
+    c.beginPath();
+    for (let x = x0; x <= x1; x += 16) {
+      const py = yy + Math.sin((x - x0) / 42 + i * .9) * 2.4;
+      if (x === x0) c.moveTo(x, py); else c.lineTo(x, py);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pWaves(c, x0, x1, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    c.globalAlpha = alpha * (.8 - i * .12);
+    c.lineWidth = 3.4 - i * .5;
+    c.beginPath();
+    for (let x = x0; x <= x1; x += 14) {
+      const py = y + i * 16 + Math.sin((x - x0) / 30 + i) * 5.5;
+      if (x === x0) c.moveTo(x, py); else c.lineTo(x, py);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pWillow(c, x, y, h, color, alpha) {
+  c.save(); c.strokeStyle = color; c.fillStyle = color; c.lineCap = 'round';
+  c.globalAlpha = alpha * .85;
+  c.lineWidth = 6;
+  c.beginPath();
+  c.moveTo(x - 20, y + h * .12);
+  c.bezierCurveTo(x + 18, y + h * .02, x + 36, y - h * .12, x + 92, y - h * .18);
+  c.stroke();
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(x + 58, y - h * .12);
+  c.quadraticCurveTo(x + 108, y - h * .06, x + 148, y - h * .1);
+  c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const bx = x + 4 + i * 15;
+    const by = y - h * .15 + Math.abs(Math.sin(i * .7)) * 7;
+    const len = h * (.48 + ((i * 17) % 40) / 100);
+    const sway = (i % 2 ? 1 : -1) * (5 + (i % 3) * 8);
+    c.globalAlpha = alpha * (.55 + (i % 4) * .1);
+    c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(bx, by);
+    c.bezierCurveTo(bx + sway * .3, by + len * .35, bx + sway * .8, by + len * .7, bx + sway * 1.15, by + len);
+    c.stroke();
+    for (let k = 0; k < 7; k++) {
+      const t = (k + 1) / 8;
+      const lx = bx + sway * t * 1.05;
+      const ly = by + len * t;
+      c.save();
+      c.translate(lx, ly);
+      c.rotate((k % 2 ? .55 : -.55) + sway * .004);
+      c.globalAlpha = alpha * .5;
+      c.beginPath(); c.ellipse(0, 6, 2.1, 6.4, 0, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+  }
+  c.restore();
+}
+
+function pPlum(c, x, y, color, flower, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineCap = 'round';
+  c.lineWidth = 9;
+  c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 40, y - 26, x + 54, y - 78, x + 128, y - 96); c.stroke();
+  c.lineWidth = 5;
+  c.beginPath(); c.moveTo(x + 52, y - 62); c.quadraticCurveTo(x + 96, y - 96, x + 122, y - 148); c.stroke();
+  c.beginPath(); c.moveTo(x + 96, y - 88); c.quadraticCurveTo(x + 132, y - 104, x + 150, y - 142); c.stroke();
+  const spots = [[x + 128, y - 96], [x + 122, y - 148], [x + 150, y - 142], [x + 84, y - 108], [x + 40, y - 40]];
+  spots.forEach(function (s, i) {
+    const r = 7.5 - i * .5;
+    c.globalAlpha = alpha * 1.15;
+    c.fillStyle = flower;
+    for (let k = 0; k < 5; k++) {
+      const a = Math.PI * 2 * k / 5 + i;
+      c.beginPath(); c.arc(s[0] + Math.cos(a) * r, s[1] + Math.sin(a) * r, r * .72, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = 'rgba(255,248,236,.9)';
+    c.beginPath(); c.arc(s[0], s[1], r * .3, 0, Math.PI * 2); c.fill();
+  });
+  c.restore();
+}
+
+function pPeach(c, x, y, color, flower, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineCap = 'round';
+  c.lineWidth = 6;
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 40, y - 60, x + 120, y - 74); c.stroke();
+  c.lineWidth = 3.5;
+  c.beginPath(); c.moveTo(x + 60, y - 52); c.quadraticCurveTo(x + 76, y - 96, x + 104, y - 116); c.stroke();
+  for (let i = 0; i < 8; i++) {
+    const px = x + 26 + i * 15 + (i % 3) * 6;
+    const py = y - 46 - (i % 4) * 18;
+    c.globalAlpha = alpha * 1.1;
+    c.fillStyle = flower;
+    c.beginPath(); c.arc(px, py, 6.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,250,240,.85)';
+    c.beginPath(); c.arc(px, py, 2.4, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
+function pMaple(c, x, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.globalAlpha = alpha;
+  c.lineWidth = 5;
+  c.beginPath(); c.moveTo(x, y + 46); c.quadraticCurveTo(x + 32, y - 40, x + 92, y - 54); c.stroke();
+  c.lineWidth = 3;
+  c.beginPath(); c.moveTo(x + 44, y - 22); c.quadraticCurveTo(x + 66, y - 60, x + 74, y - 96); c.stroke();
+  const leaves = [[x + 92, y - 54, 1.25], [x + 74, y - 100, 1], [x + 120, y - 78, .9], [x + 38, y - 2, .78]];
+  leaves.forEach(function (l, i) {
+    c.save(); c.translate(l[0], l[1]); c.rotate(-.6 + i * .5);
+    const s = 26 * l[2];
+    c.globalAlpha = alpha * (i === 3 ? .55 : .9);
+    c.fillStyle = i === 3 ? 'rgba(150,96,62,.55)' : 'rgba(148,90,56,.88)';
+    c.beginPath();
+    const P = [[0, -1], [.26, -.46], [.6, -.58], [.44, -.22], [.88, -.14], [.48, .06], [.6, .46], [.16, .32], [0, .62], [-.16, .32], [-.6, .46], [-.48, .06], [-.88, -.14], [-.44, -.22], [-.6, -.58], [-.26, -.46]];
+    P.forEach(function (p, k) {
+      const px = p[0] * s, py = p[1] * s;
+      if (k) c.lineTo(px, py); else c.moveTo(px, py);
+    });
+    c.closePath(); c.fill();
+    c.restore();
+  });
+  c.restore();
+}
+
+function pGeese(c, x, y, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineWidth = 3.2; c.lineCap = 'round';
+  const pos = [[0, 0], [70, -26], [140, -46], [206, -20], [272, -52], [330, -14]];
+  pos.forEach(function (q, i) {
+    const s = 24 - i * 2.2;
+    const gx = x + q[0], gy = y + q[1];
+    c.lineWidth = 3.4 - i * .3;
+    c.beginPath(); c.moveTo(gx - s, gy + s * .34); c.quadraticCurveTo(gx - s * .42, gy - s * .38, gx, gy); c.stroke();
+    c.beginPath(); c.moveTo(gx + s, gy + s * .34); c.quadraticCurveTo(gx + s * .42, gy - s * .38, gx, gy); c.stroke();
+  });
+  c.restore();
+}
+
+function pReeds(c, x0, x1, y, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineCap = 'round';
+  const n = 14;
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (x1 - x0) * i / (n - 1);
+    const h = 90 + ((i * 37) % 70);
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + (i % 2 ? 14 : -12), y - h * .6, x + (i % 2 ? 20 : -18), y - h);
+    c.stroke();
+    c.lineWidth = 1.6;
+    for (let k = 1; k < 4; k++) {
+      const t = k / 4;
+      c.beginPath();
+      c.moveTo(x + (i % 2 ? 4 : -3) * t, y - h * t);
+      c.lineTo(x + (i % 2 ? 22 : -20) * t, y - h * t - 12);
+      c.stroke();
+    }
+    c.beginPath(); c.ellipse(x + (i % 2 ? 20 : -18), y - h - 3, 4, 9, i % 2 ? .3 : -.3, 0, Math.PI * 2);
+    c.fillStyle = color; c.fill();
+  }
+  c.restore();
+}
+
+function pDunes(c, x0, x1, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    c.globalAlpha = alpha * (.8 - i * .13);
+    c.lineWidth = 3.4 - i * .55;
+    c.beginPath();
+    for (let x = x0; x <= x1; x += 14) {
+      const py = y + i * 30 + Math.sin((x - x0) / 165 + i * 1.7) * (18 + i * 3);
+      if (x === x0) c.moveTo(x, py); else c.lineTo(x, py);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pMist(c, x0, x1, y, color, alpha) {
+  c.save();
+  const g = c.createLinearGradient(0, y - 110, 0, y + 130);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  g.addColorStop(.45, 'rgba(255,255,255,.55)');
+  g.addColorStop(.7, 'rgba(255,255,255,.25)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g;
+  c.fillRect(x0, y - 110, x1 - x0, 240);
+  c.restore();
+}
+
+function pSnow(c, x0, x1, y0, y1, color, alpha) {
+  c.save();
+  for (let i = 0; i < 110; i++) {
+    const x = x0 + ((i * 137) % (x1 - x0));
+    const y = y0 + ((i * 89) % (y1 - y0));
+    c.globalAlpha = alpha * (.3 + (i % 6) * .1);
+    c.fillStyle = 'rgba(255,255,255,.92)';
+    c.beginPath(); c.arc(x, y, 1.8 + (i % 3) * 1.1, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = alpha * .09;
+    c.fillStyle = color;
+    c.beginPath(); c.arc(x, y, 2.4 + (i % 3), 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
+function pPetals(c, x0, x1, y0, y1, color, alpha) {
+  c.save(); c.fillStyle = color;
+  for (let i = 0; i < 26; i++) {
+    const x = x0 + ((i * 211) % (x1 - x0));
+    const y = y0 + ((i * 97) % (y1 - y0));
+    c.globalAlpha = alpha * (.35 + (i % 4) * .12);
+    c.save(); c.translate(x, y); c.rotate((i % 7) * .5);
+    c.beginPath(); c.ellipse(0, 0, 4.6, 2.6, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  c.restore();
+}
+
+function pGrass(c, x0, x1, y, color, alpha) {
+  c.save();
+  c.globalAlpha = alpha * .45;
+  c.fillStyle = color;
+  c.beginPath();
+  c.moveTo(x0, y + 120);
+  c.bezierCurveTo(x0 + (x1 - x0) * .28, y + 26, x0 + (x1 - x0) * .56, y + 52, x1, y - 4);
+  c.lineTo(x1, y + 140); c.lineTo(x0, y + 140);
+  c.closePath(); c.fill();
+  const tufts = [.16, .36, .55, .72, .88];
+  tufts.forEach(function (t, ti) {
+    const bx = x0 + (x1 - x0) * t;
+    const by = y + 18 + (ti % 2) * 10;
+    for (let k = 0; k < 7; k++) {
+      const a = -Math.PI / 2 + (k - 3) * .17;
+      const len = 24 + ((k * 13 + ti * 7) % 26);
+      c.globalAlpha = alpha * (.3 + (k % 3) * .12);
+      c.lineWidth = 2.4 - (k % 2) * .7;
+      c.strokeStyle = color; c.lineCap = 'round';
+      const sx = bx + (k - 3) * 4;
+      c.beginPath(); c.moveTo(sx, by);
+      c.quadraticCurveTo(sx + Math.cos(a) * len * .5 + (k - 3) * 2, by + Math.sin(a) * len * .6, sx + Math.cos(a) * len + (k - 3) * 3, by + Math.sin(a) * len);
+      c.stroke();
+    }
+  });
+  c.restore();
+}
+
+function pCliff(c, x, y, h, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color;
+  c.beginPath();
+  c.moveTo(x, y);
+  c.lineTo(x + 40, y - h * .22); c.lineTo(x + 52, y - h * .5);
+  c.lineTo(x + 84, y - h * .58); c.lineTo(x + 96, y - h * .86);
+  c.lineTo(x + 132, y - h); c.lineTo(x + 150, y);
+  c.closePath(); c.fill();
+  c.strokeStyle = color; c.globalAlpha = alpha * 1.5; c.lineWidth = 2;
+  for (let i = 0; i < 5; i++) {
+    c.beginPath();
+    c.moveTo(x + 22 + i * 18, y - h * .06);
+    c.quadraticCurveTo(x + 30 + i * 18, y - h * .42, x + 26 + i * 18, y - h * .74);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pRain(c, x0, x1, y0, y1, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineWidth = 1.6; c.globalAlpha = alpha;
+  for (let i = 0; i < 34; i++) {
+    const x = x0 + ((i * 173) % (x1 - x0));
+    const y = y0 + ((i * 121) % (y1 - y0));
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x - 7, y + 26); c.stroke();
+  }
+  c.restore();
+}
+
+function drawPosterMotif(c, th, layer) {
+  const W = 1080, H = 1440, ink = th.ink, muted = th.muted;
+  if (layer === 'back') {
+    if (th.back === 'ridge') {
+      pRidge(c, 60, 1020, 1130, 150, ink, .085, 1.2);
+      pRidge(c, 60, 1020, 1180, 96, ink, .07, 3.4);
+    } else if (th.back === 'hill') {
+      pHill(c, 40, 1040, 1140, 120, ink, .07);
+    } else if (th.back === 'waves') {
+      pWaves(c, 80, 1000, 1120, ink, .09);
+      pWaves(c, 80, 1000, 1176, ink, .07);
+    } else if (th.back === 'dunes') {
+      pDunes(c, 40, 1040, 1120, ink, .09);
+    } else if (th.back === 'cliff') {
+      pCliff(c, 760, 1130, 300, ink, .07);
+      pCliff(c, 60, 1150, 220, ink, .06);
+    } else if (th.back === 'rain') {
+      pRain(c, 40, 1040, 820, 1240, ink, .17);
+    }
+  } else if (layer === 'top') {
+    if (th.top === 'moon') pMoon(c, 196, 268, 92);
+    else if (th.top === 'clouds') pClouds(c, 96, 226, 300, ink, .30);
+    else if (th.top === 'geese') pGeese(c, 120, 250, ink, .34);
+    else if (th.top === 'willow') pWillow(c, 92, 176, 190, ink, .30);
+    else if (th.top === 'plum') pPlum(c, 92, 400, ink, '#a63f32', .42);
+    else if (th.top === 'peach') pPeach(c, 88, 402, ink, 'rgba(196,116,116,.85)', .40);
+    else if (th.top === 'maple') pMaple(c, 96, 396, ink, .38);
+  } else {
+    if (th.bottom === 'water') pWater(c, 96, 984, 1316, ink, .26);
+    else if (th.bottom === 'waves') pWaves(c, 96, 984, 1314, ink, .30);
+    else if (th.bottom === 'grass') pGrass(c, 96, 984, 1344, ink, .30);
+    else if (th.bottom === 'mist') pMist(c, 60, 1020, 1300, ink, .5);
+    else if (th.bottom === 'reeds') pReeds(c, 96, 984, 1352, ink, .32);
+    else if (th.bottom === 'dunes') pDunes(c, 96, 984, 1300, ink, .30);
+    else if (th.bottom === 'snow') pSnow(c, 96, 984, 1080, 1350, ink, .55);
+    else if (th.bottom === 'petals') pPetals(c, 96, 984, 1000, 1340, 'rgba(190,110,110,.9)', .55);
+  }
+}
+
+function makePoster(p) {
+  const W = 1080, H = 1440;
+  const th = posterTheme(p);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  const KAI = '"Kaiti SC","STKaiti","KaiTi",serif';
+  const INK = th.ink, MUTED = th.muted;
+
+  c.fillStyle = th.paper;
+  c.fillRect(0, 0, W, H);
+
+  let g = c.createRadialGradient(W * .18, H * .08, 40, W * .18, H * .08, W * 1.05);
+  g.addColorStop(0, 'rgba(255,255,255,.92)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  g = c.createRadialGradient(W * .88, H * .94, 60, W * .88, H * .94, W * .82);
+  g.addColorStop(0, th.wash[0]);
+  g.addColorStop(1, th.wash[1]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(255,255,255,.30)');
+  g.addColorStop(.55, 'rgba(255,255,255,0)');
+  g.addColorStop(1, th.wash[1]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  drawPosterMotif(c, th, 'back');
+
+  for (let i = 0; i < 2200; i++) {
+    c.fillStyle = 'rgba(92,74,44,' + (Math.random() * .05).toFixed(3) + ')';
+    c.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
+  }
+
+  c.strokeStyle = 'rgba(58,48,34,.48)'; c.lineWidth = 2;
+  c.strokeRect(52, 52, W - 104, H - 104);
+  c.strokeStyle = 'rgba(58,48,34,.18)'; c.lineWidth = 1;
+  c.strokeRect(72, 72, W - 144, H - 144);
+
+  drawPosterMotif(c, th, 'top');
+  drawPosterMotif(c, th, 'bottom');
+
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+
+  const tx = W - 158;
+  let ty = 186;
+  c.fillStyle = INK;
+  c.font = '46px ' + KAI;
+  [...p.title].forEach((ch, i) => c.fillText(ch, tx, ty + i * 58));
+
+  ty = ty + p.title.length * 58 + 44;
+  c.fillStyle = MUTED;
+  c.font = '26px ' + KAI;
+  [...(p.dynasty + ' · ' + p.author)].forEach((ch, i) => c.fillText(ch, tx, ty + i * 36));
+
+  const lines = p.lines.filter(Boolean);
+  const n = lines.length;
+  const areaL = 126, areaR = W - 250;
+  const extraGap = p.split ? 0.6 : 0;
+  let gap = Math.min(74, (areaR - areaL) / (n + extraGap));
+  const maxLen = Math.max(...lines.map(l => l.length));
+  const big = n <= 4 ? 74 : (n <= 6 ? 64 : (n <= 9 ? 56 : 46));
+  const charH = Math.min(gap * .8, (H - 470) / maxLen, big);
+  const step = charH * 1.38;
+  gap = Math.max(gap, charH * 1.22);
+  const blockW = (n - 1 + extraGap) * gap;
+  const startX = (areaL + areaR) / 2 + blockW / 2;
+  const blockH = maxLen * step;
+  const topY = Math.max(206, (H - blockH) / 2 - 34);
+
+  c.fillStyle = INK;
+  c.font = charH + 'px ' + KAI;
+  lines.forEach((line, i) => {
+    const shift = (p.split && i >= p.split) ? gap * extraGap : 0;
+    const x = startX - i * gap - shift;
+    [...line].forEach((ch, k) => c.fillText(ch, x, topY + k * step));
+  });
+
+  const sx = 152, sy = H - 176, s = 104;
+  c.save();
+  c.translate(sx, sy);
+  c.rotate(-0.04);
+  c.fillStyle = '#a63f32';
+  c.fillRect(-s / 2, -s / 2, s, s);
+  c.strokeStyle = 'rgba(255,255,255,.42)';
+  c.lineWidth = 2;
+  c.strokeRect(-s / 2 + 7, -s / 2 + 7, s - 14, s - 14);
+  c.fillStyle = '#fdf7ea';
+  c.font = '38px ' + KAI;
+  c.fillText('墨', 0, -24);
+  c.fillText('韵', 0, 26);
+  c.restore();
+
+  c.fillStyle = 'rgba(90,78,56,.55)';
+  c.font = '22px ' + KAI;
+  c.fillText('墨 韵 诗 笺 · 一 日 一 读', W / 2, H - 172);
+
+  return cv.toDataURL('image/png');
+}
+
+
+function openPoster() {
+  if (!current) return;
+  const url = makePoster(current);
+  const img = $('#p-img');
+  img.src = url;
+  const a = $('#p-dl');
+  a.href = url;
+  a.download = (current.title || '诗笺') + '.png';
+  $('#poster-overlay').hidden = false;
+  syncLock();
+}
+
+/* ---------- events ---------- */
+function setView(v) {
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
+  $('#view-library').hidden = v !== 'library';
+  $('#view-favorites').hidden = v !== 'favorites';
+  if (v === 'favorites') renderFavs();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$$('[data-nav]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  setView(b.dataset.nav);
+}));
+
+$('#q').addEventListener('input', e => {
+  state.q = e.target.value;
+  if ($('#view-library').hidden) setView('library');
+  renderList();
+});
+
+$('#dyn-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-dyn]');
+  if (!b) return;
+  state.dyn = b.dataset.dyn;
+  $$('#dyn-chips .chip').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+$('#gen-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-gen]');
+  if (!b) return;
+  state.gen = b.dataset.gen;
+  $$('#gen-chips .chip').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+$('#author').addEventListener('change', e => {
+  state.author = e.target.value;
+  renderList();
+});
+$('#clear-filters').addEventListener('click', () => {
+  state.q = ''; state.dyn = '全部'; state.gen = '全部'; state.author = '全部';
+  $('#q').value = '';
+  buildFilters();
+  renderList();
+});
+
+function onGridClick(e) {
+  const fav = e.target.closest('[data-fav]');
+  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const card = e.target.closest('[data-id]');
+  if (card) openDetail(card.dataset.id);
+}
+$('#grid').addEventListener('click', onGridClick);
+$('#fav-grid').addEventListener('click', onGridClick);
+$('#grid').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('[data-id]');
+  if (card) { e.preventDefault(); openDetail(card.dataset.id); }
+});
+
+$('#d-read').addEventListener('click', () => dailyId && openDetail(dailyId));
+$('#d-title').addEventListener('click', () => dailyId && openDetail(dailyId));
+$('#d-fav').addEventListener('click', () => dailyId && toggleFav(dailyId));
+$('#d-shuffle').addEventListener('click', shuffleDaily);
+
+$('#s-close').addEventListener('click', () => closeOverlay($('#overlay')));
+$('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeOverlay($('#overlay')); });
+$('#s-fav').addEventListener('click', () => current && toggleFav(current.id));
+$('#s-poster').addEventListener('click', openPoster);
+$('#p-close').addEventListener('click', () => closeOverlay($('#poster-overlay')));
+$('#p-back').addEventListener('click', () => closeOverlay($('#poster-overlay')));
+$('#poster-overlay').addEventListener('click', e => { if (e.target === $('#poster-overlay')) closeOverlay($('#poster-overlay')); });
+
+$('#s-note').addEventListener('input', e => {
+  if (!current) return;
+  notes[current.id] = e.target.value;
+  $('#s-saved').classList.remove('show');
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    save(LS_NOTE, notes);
+    $('#s-saved').classList.add('show');
+  }, 500);
+});
+
+$('[data-goto="library"]').addEventListener('click', () => setView('library'));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!$('#poster-overlay').hidden) closeOverlay($('#poster-overlay'));
+    else if (!$('#overlay').hidden) closeOverlay($('#overlay'));
+  }
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    $('#q').focus();
+  }
+});
+
+/* ---------- init ---------- */
+buildFilters();
+renderList();
+renderFavs();
+renderDaily(POEMS[dayIndex()].id);
+
+let rzTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(rzTimer);
+  rzTimer = setTimeout(() => dailyId && renderDaily(dailyId), 180);
+});
+</script>
+</body>
+</html>

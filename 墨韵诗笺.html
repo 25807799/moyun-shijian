@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>墨韵诗笺 · 诗词歌赋</title>
+<meta name="description" content="墨韵诗笺 · 诗词歌赋：每日一诗，唐诗宋词元曲与先秦汉魏名篇，含注释、译文、赏析、收藏批注与按诗意配色的诗笺海报。" />
+<meta name="theme-color" content="#f4efe3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23a63f32'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23fdf7ea' font-family='KaiTi,serif'%3E%E9%9F%B5%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --paper:#f4efe3; --paper-hi:#faf6ec; --ink:#26241f; --ink-2:#4b453b;
+    --muted:#8a8172; --line:rgba(60,54,42,.16); --seal:#a63f32;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --kai:"Kaiti SC","STKaiti","KaiTi","楷体",serif;
+    --shadow:0 24px 60px -28px rgba(50,42,28,.45);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:var(--serif); line-height:1.75;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(1100px 520px at 80% -12%, rgba(255,255,255,.85), rgba(255,255,255,0) 62%),
+      radial-gradient(900px 460px at 4% 108%, rgba(190,168,126,.22), rgba(190,168,126,0) 60%),
+      linear-gradient(180deg,#f7f2e6,#f1ead9);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.lock{overflow:hidden}
+  .grain{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.55; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px; position:relative; z-index:1}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,241,231,.86);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex; align-items:center; gap:26px; min-height:78px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; flex:0 0 auto}
+  .seal-sm{
+    width:40px; height:40px; display:grid; place-items:center; flex:0 0 auto;
+    background:var(--seal); color:#fdf7ea; font-family:var(--kai); font-size:23px; line-height:1;
+    border-radius:3px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.28); transform:rotate(-3deg);
+  }
+  .brand-txt{display:flex; flex-direction:column; line-height:1.25}
+  .brand-txt strong{font-family:var(--kai); font-size:20px; letter-spacing:.22em; font-weight:600}
+  .brand-txt em{font-style:normal; font-size:10.5px; letter-spacing:.2em; color:var(--muted); margin-top:2px}
+  .nav{display:flex; gap:4px}
+  .nav-btn{
+    font-family:inherit; font-size:14px; letter-spacing:.12em; color:var(--ink-2); cursor:pointer;
+    background:none; border:0; padding:8px 14px; border-radius:2px; position:relative; transition:.2s;
+  }
+  .nav-btn:hover{color:var(--ink); background:rgba(90,78,56,.06)}
+  .nav-btn.active{color:var(--ink); font-weight:600}
+  .nav-btn.active::after{
+    content:""; position:absolute; left:14px; right:14px; bottom:2px; height:2px; background:var(--seal);
+  }
+  .badge{
+    display:inline-block; min-width:18px; height:18px; line-height:18px; text-align:center;
+    font-size:11px; font-family:var(--serif); border-radius:9px; margin-left:6px;
+    background:rgba(166,63,50,.12); color:var(--seal); padding:0 5px; vertical-align:1px;
+  }
+  .search{
+    margin-left:auto; display:flex; align-items:center; gap:9px; min-width:300px;
+    padding:9px 14px; border:1px solid var(--line); border-radius:999px;
+    background:rgba(255,255,255,.55); transition:.2s;
+  }
+  .search:focus-within{border-color:rgba(166,63,50,.45); background:rgba(255,255,255,.85); box-shadow:0 0 0 3px rgba(166,63,50,.06)}
+  .search-ico{font-size:16px; color:var(--muted); transform:rotate(-15deg)}
+  .search input{
+    flex:1; min-width:0; border:0; background:none; outline:none; color:var(--ink);
+    font-family:inherit; font-size:14px; letter-spacing:.04em;
+  }
+  .search input::placeholder{color:#a79d8b}
+  .search kbd{
+    font-family:var(--serif); font-size:11px; color:var(--muted); border:1px solid var(--line);
+    border-radius:3px; padding:1px 6px; background:rgba(255,255,255,.6);
+  }
+
+  /* ---------- hero : daily poem ---------- */
+  .daily{
+    position:relative; margin:46px 0 60px; padding:46px 50px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+    background:linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.3));
+    border:1px solid var(--line); border-radius:6px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .daily > *{min-width:0}
+  .daily::before{
+    content:""; position:absolute; inset:12px; border:1px solid rgba(90,78,56,.13);
+    border-radius:3px; pointer-events:none;
+  }
+  .daily::after{
+    content:"詩"; position:absolute; right:-64px; bottom:-180px; pointer-events:none;
+    font-family:var(--kai); font-size:400px; line-height:1; color:rgba(70,58,36,.045);
+  }
+  .daily.swap .daily-copy, .daily.swap .daily-poem{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  .daily-copy{position:relative; z-index:2; animation:rise .55s both}
+  .kicker{
+    display:flex; align-items:center; gap:9px; margin-bottom:16px;
+    font-size:11.5px; letter-spacing:.3em; color:var(--seal);
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--seal)}
+  .daily h1{
+    margin:0 0 8px; font-family:var(--kai); font-weight:600;
+    font-size:clamp(30px,3.4vw,42px); letter-spacing:.1em; line-height:1.35;
+  }
+  .d-meta{margin:0 0 18px; font-size:13.5px; letter-spacing:.16em; color:var(--muted)}
+  .d-ex{
+    margin:0 0 26px; max-width:26em; font-family:var(--kai); font-size:16.5px;
+    letter-spacing:.06em; line-height:2.05; color:var(--ink-2);
+  }
+  .d-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .btn{
+    font-family:inherit; font-size:13.5px; letter-spacing:.1em; color:var(--ink);
+    padding:10px 21px; border:1px solid rgba(60,52,38,.34); border-radius:2px;
+    background:transparent; cursor:pointer; transition:.2s; text-decoration:none; display:inline-block;
+  }
+  .btn:hover{background:rgba(60,52,38,.07)}
+  .btn.primary{background:var(--ink); color:#f8f3e7; border-color:var(--ink)}
+  .btn.primary:hover{background:#3a352c}
+  .btn.fav-on{color:var(--seal); border-color:rgba(166,63,50,.45); background:rgba(166,63,50,.05)}
+  .btn.ghost{border-color:transparent; color:var(--muted)}
+  .btn.ghost:hover{color:var(--ink); background:rgba(60,52,38,.06)}
+  .daily-poem{position:relative; z-index:2; display:flex; justify-content:flex-end; align-items:center; min-height:280px; overflow:hidden; min-width:0}
+  .vpoem{
+    writing-mode:vertical-rl; text-orientation:upright;
+    font-family:var(--kai); font-size:20px; letter-spacing:.16em;
+    color:#1e1c18; max-height:330px; max-width:100%; overflow:hidden;
+  }
+  .vline{margin-left:.95em}
+  .vline:first-child{margin-left:0}
+  .vgap{margin-left:2em}
+  .vauthor{
+    margin-left:1.6em; font-size:.62em; letter-spacing:.14em; color:var(--muted);
+    align-self:flex-start; padding-top:.4em;
+  }
+
+  /* ---------- library ---------- */
+  .lib-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:20px}
+  .h2{
+    margin:0; font-family:var(--kai); font-size:26px; font-weight:600; letter-spacing:.2em;
+    display:flex; align-items:center;
+  }
+  .h2::before{content:""; width:4px; height:20px; background:var(--seal); margin-right:13px; border-radius:1px}
+  .sub{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.08em}
+  .sub b{font-family:var(--kai); font-size:15px; color:var(--ink-2); font-weight:600}
+  .filters{
+    display:flex; flex-direction:column; gap:13px; padding:20px 24px; margin-bottom:24px;
+    border:1px solid var(--line); border-radius:4px; background:rgba(255,255,255,.38);
+  }
+  .frow{display:flex; align-items:center; gap:16px; min-height:30px}
+  .flabel{flex:0 0 auto; font-size:11.5px; letter-spacing:.26em; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family:inherit; font-size:13px; letter-spacing:.08em; color:var(--ink-2); cursor:pointer;
+    padding:4px 14px; border-radius:999px; border:1px solid transparent;
+    background:rgba(90,78,56,.07); transition:.18s;
+  }
+  .chip:hover{background:rgba(90,78,56,.14)}
+  .chip.on{background:var(--ink); color:#f8f3e7; border-color:var(--ink)}
+  select{
+    font-family:inherit; font-size:13px; color:var(--ink-2); letter-spacing:.06em;
+    padding:6px 12px; border:1px solid var(--line); border-radius:2px;
+    background:rgba(255,255,255,.6); outline:none; cursor:pointer; max-width:200px;
+  }
+  select:focus{border-color:rgba(166,63,50,.45)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:18px}
+  .card{
+    position:relative; display:flex; flex-direction:column; padding:20px 22px 18px; cursor:pointer;
+    background:rgba(255,255,255,.46); border:1px solid var(--line); border-radius:3px;
+    transition:transform .25s, box-shadow .25s, background .25s, border-color .25s;
+    outline:none;
+  }
+  .card:hover, .card:focus-visible{
+    transform:translateY(-4px); background:rgba(255,255,255,.82);
+    border-color:rgba(166,63,50,.28); box-shadow:0 20px 44px -26px rgba(50,42,28,.5);
+  }
+  .c-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .tag{
+    font-size:11px; letter-spacing:.14em; color:var(--muted);
+    border:1px solid rgba(90,78,56,.2); padding:2px 8px; border-radius:2px; white-space:nowrap;
+  }
+  .heart{
+    font-family:var(--serif); font-size:17px; line-height:1; color:#b6ac99; background:none;
+    border:0; padding:2px 2px 4px; cursor:pointer; transition:.2s;
+  }
+  .heart:hover{color:var(--seal); transform:scale(1.12)}
+  .heart.on{color:var(--seal)}
+  .c-title{margin:0 0 4px; font-family:var(--kai); font-size:21px; font-weight:600; letter-spacing:.06em; line-height:1.4}
+  .c-meta{margin:0 0 12px; font-size:12.5px; letter-spacing:.1em; color:var(--muted)}
+  .c-ex{
+    margin:0 0 16px; font-family:var(--kai); font-size:14.5px; line-height:1.9; color:var(--ink-2);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .c-foot{margin:auto 0 0; font-size:11.5px; letter-spacing:.08em; color:#a29884}
+  mark{background:rgba(200,150,60,.3); color:inherit; padding:0 1px; border-radius:1px}
+
+  .empty{
+    display:flex; flex-direction:column; align-items:center; gap:8px; padding:64px 20px;
+    border:1px dashed rgba(90,78,56,.25); border-radius:4px; text-align:center;
+  }
+  .empty-glyph{
+    font-family:var(--kai); font-size:64px; line-height:1; color:rgba(90,78,56,.18);
+    margin-bottom:8px;
+  }
+  .empty p{margin:0; font-size:14px; letter-spacing:.08em}
+  .empty .muted{font-size:12.5px; color:var(--muted); max-width:32em; line-height:1.9}
+  .empty .btn{margin-top:10px}
+
+  footer{
+    margin:80px 0 40px; padding-top:22px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:11.5px; letter-spacing:.14em; color:var(--muted);
+  }
+
+  /* ---------- overlays ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+    padding:26px; background:rgba(33,29,23,.46);
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+    animation:fade .22s both;
+  }
+  @keyframes fade{from{opacity:0} to{opacity:1}}
+  .sheet{
+    position:relative; width:min(780px,100%); max-height:90vh; overflow:auto;
+    padding:50px 56px 44px; border-radius:4px; border:1px solid rgba(90,78,56,.3);
+    background:linear-gradient(180deg,#faf5e9,#f3ecdb);
+    box-shadow:0 46px 100px -34px rgba(0,0,0,.55);
+    animation:sheetIn .3s cubic-bezier(.2,.75,.3,1) both;
+    -webkit-overflow-scrolling:touch;
+  }
+  @keyframes sheetIn{from{opacity:0; transform:translateY(16px) scale(.99)} to{opacity:1; transform:none}}
+  .close{
+    position:absolute; top:14px; right:14px; width:34px; height:34px; line-height:1;
+    display:grid; place-items:center; font-size:15px; color:var(--muted); cursor:pointer;
+    background:none; border:0; border-radius:50%; transition:.2s; z-index:3;
+  }
+  .close:hover{color:var(--ink); background:rgba(60,52,38,.08)}
+  .s-genre{margin:0 0 12px; text-align:center; font-size:11.5px; letter-spacing:.3em; color:var(--seal)}
+  .sheet h2{margin:0 0 10px; text-align:center; font-family:var(--kai); font-size:34px; font-weight:600; letter-spacing:.1em}
+  .s-meta{margin:0 0 28px; text-align:center; font-size:12.5px; letter-spacing:.18em; color:var(--muted)}
+  .s-pre{
+    margin:-10px auto 22px; max-width:34em; text-align:center; font-family:var(--kai);
+    font-size:13.5px; line-height:1.9; color:var(--muted); letter-spacing:.04em;
+  }
+  .s-body{text-align:center; font-family:var(--kai); font-size:20px; letter-spacing:.08em; line-height:2; margin-bottom:24px}
+  .pline{margin:0}
+  .stanza-gap{height:14px}
+  .s-actions{display:flex; justify-content:center; gap:10px; margin-bottom:8px}
+  .s-rule{height:1px; background:var(--line); margin:30px 0 26px; position:relative}
+  .s-rule::after{
+    content:"❖"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:inherit; color:var(--muted); font-size:11px; padding:0 10px;
+    background:#f7f1e3;
+  }
+  .blk{margin-bottom:24px}
+  .blk-title{
+    margin:0 0 10px; font-family:var(--kai); font-size:13px; font-weight:600;
+    letter-spacing:.34em; color:var(--ink-2); display:flex; align-items:center; gap:10px;
+  }
+  .blk-title::after{content:""; flex:1; height:1px; background:rgba(90,78,56,.14)}
+  .blk-p{
+    margin:0; font-size:14.5px; line-height:2.05; color:var(--ink-2);
+    text-align:justify; letter-spacing:.02em;
+  }
+  .notes{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px}
+  .notes li{display:flex; gap:12px; font-size:13.5px; line-height:1.95; color:var(--ink-2)}
+  .nw{
+    flex:0 0 auto; min-width:44px; color:var(--seal); font-family:var(--kai);
+    font-size:15px; letter-spacing:.04em;
+  }
+  .nm{flex:1}
+  .own{position:relative; padding-right:74px}
+  textarea{
+    width:100%; resize:vertical; min-height:82px; padding:12px 14px;
+    font-family:var(--kai); font-size:14.5px; line-height:1.9; color:var(--ink);
+    background:rgba(255,255,255,.55); border:1px solid var(--line); border-radius:2px; outline:none;
+  }
+  textarea:focus{border-color:rgba(166,63,50,.4); background:rgba(255,255,255,.85)}
+  textarea::placeholder{color:#a89e8b; font-size:13px}
+  .saved{
+    position:absolute; top:30px; right:0; font-size:11px; letter-spacing:.14em;
+    color:var(--seal); opacity:0; transition:.35s;
+  }
+  .saved.show{opacity:.85}
+  .seal{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--seal); color:#fdf7ea; font-family:var(--kai);
+    border-radius:3px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);
+    line-height:1.15; letter-spacing:.02em; transform:rotate(-3deg);
+  }
+  .seal.big{
+    position:absolute; right:50px; bottom:44px; width:54px; height:54px; font-size:19px; opacity:.92;
+  }
+
+  .poster-card{
+    width:min(540px,100%); max-height:92vh; overflow:auto; padding:16px 16px 18px;
+    background:var(--paper-hi); border:1px solid rgba(90,78,56,.3); border-radius:4px;
+    box-shadow:0 46px 100px -34px rgba(0,0,0,.55); animation:sheetIn .3s both;
+  }
+  .poster-top{display:flex; align-items:center; justify-content:space-between; padding:2px 4px 12px}
+  .poster-top span{font-size:12px; letter-spacing:.28em; color:var(--muted)}
+  .poster-top .close{position:static}
+  .poster-frame{display:flex; justify-content:center; background:rgba(90,78,56,.05); border:1px solid var(--line); padding:8px}
+  .poster-frame img{max-width:100%; max-height:60vh; display:block; box-shadow:0 10px 26px -14px rgba(50,42,28,.6)}
+  .poster-btns{display:flex; gap:10px; justify-content:center; padding-top:16px}
+
+  @media (max-width:920px){
+    .daily{grid-template-columns:1fr; gap:26px; padding:34px 30px}
+    .daily-poem{justify-content:center; align-items:flex-start; min-height:auto; margin-top:4px}
+    .vpoem{max-height:290px; font-size:17px}
+    .d-ex{display:none}
+    .search{min-width:200px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .bar{flex-wrap:wrap; gap:10px; padding:12px 0; min-height:0}
+    .brand-txt em{display:none}
+    .nav{margin-left:auto}
+    .nav-btn{padding:6px 9px; font-size:13px}
+    .search{order:3; width:100%; margin-left:0; min-width:0}
+    .daily{margin:22px 0 36px; padding:28px 20px}
+    .daily::after{font-size:280px; bottom:-70px}
+    .d-ex{font-size:15.5px}
+    .frow{flex-direction:column; align-items:flex-start; gap:8px}
+    .filters{padding:16px; gap:16px}
+    .grid{grid-template-columns:1fr 1fr; gap:12px}
+    .card{padding:14px 14px 12px}
+    .c-title{font-size:17px}
+    .c-ex{font-size:13px; -webkit-line-clamp:2}
+    .lib-head{margin-bottom:14px}
+    .h2{font-size:22px}
+    .overlay{padding:0; align-items:stretch}
+    .sheet{width:100%; max-height:100vh; height:100%; border-radius:0; padding:44px 22px 40px; border:0}
+    .sheet h2{font-size:27px}
+    .s-body{font-size:18px; line-height:1.95}
+    .s-actions{margin:6px 0 4px}
+    .own{padding-right:0}
+    .seal.big{position:static; margin:6px 0 0 auto; width:48px; height:48px; font-size:17px}
+    footer{margin:52px 0 28px; flex-direction:column; gap:6px}
+  }
+  @media (max-width:520px){
+    .daily{padding:24px 18px}
+    .daily::after{font-size:230px; bottom:-60px}
+    .d-meta{margin-bottom:12px}
+  }
+  @media (max-width:430px){
+    .grid{grid-template-columns:1fr}
+    .c-title{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#" data-nav="library" aria-label="墨韵诗笺 首页">
+      <span class="seal-sm" aria-hidden="true">韵</span>
+      <span class="brand-txt"><strong>墨韵诗笺</strong><em>诗词歌赋 · 一日一读</em></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-btn active" data-nav="library">诗词库</button>
+      <button class="nav-btn" data-nav="favorites">我的收藏<span class="badge" id="fav-count">0</span></button>
+    </nav>
+    <label class="search">
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" placeholder="搜索诗题、作者或诗句…" autocomplete="off" aria-label="搜索诗词" />
+      <kbd>/</kbd>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-library">
+    <section class="daily" id="daily" aria-label="每日一诗">
+      <div class="daily-copy">
+        <div class="kicker"><span class="dot"></span>每日一诗 · <span id="d-date"></span></div>
+        <h1 id="d-title"></h1>
+        <p class="d-meta" id="d-meta"></p>
+        <p class="d-ex" id="d-ex"></p>
+        <div class="d-actions">
+          <button class="btn primary" id="d-read">读全篇</button>
+          <button class="btn" id="d-fav">收藏 ♡</button>
+          <button class="btn ghost" id="d-shuffle">换一首</button>
+        </div>
+      </div>
+      <div class="daily-poem">
+        <div class="vpoem" id="d-poem" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="library" aria-label="诗词库">
+      <div class="lib-head">
+        <h2 class="h2">诗词库</h2>
+        <p class="sub">共 <b id="count">0</b> / <span id="total">0</span> 首 · 注释 · 译文 · 赏析</p>
+      </div>
+      <div class="filters">
+        <div class="frow"><span class="flabel">朝代</span><div class="chips" id="dyn-chips"></div></div>
+        <div class="frow"><span class="flabel">体裁</span><div class="chips" id="gen-chips"></div></div>
+        <div class="frow"><span class="flabel">作者</span><select id="author" aria-label="按作者筛选"></select></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-glyph" aria-hidden="true">寻</div>
+        <p>没有找到相符的诗篇</p>
+        <p class="muted">试试更短的关键词，或换一个朝代、体裁与作者。</p>
+        <button class="btn" id="clear-filters">清除筛选条件</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="view-favorites" hidden>
+    <div class="lib-head">
+      <h2 class="h2">我的收藏</h2>
+      <p class="sub">共 <b id="fav-total">0</b> 首 · 批注保存在本机浏览器</p>
+    </div>
+    <div class="grid" id="fav-grid"></div>
+    <div class="empty" id="fav-empty" hidden>
+      <div class="empty-glyph" aria-hidden="true">藏</div>
+      <p>还没有收藏的诗篇</p>
+      <p class="muted">在诗词库里点一下 ♡ 即可收藏；点开任意一首，还能写下自己的批注。</p>
+      <button class="btn primary" data-goto="library">去诗词库看看</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>墨韵诗笺 · 诗词歌赋</span>
+    <span>收藏与批注仅存于本机浏览器 · 双击选中即可复制诗句</span>
+  </footer>
+</main>
+
+<!-- 诗篇详情 -->
+<div class="overlay" id="overlay" hidden>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title">
+    <button class="close" id="s-close" aria-label="关闭">✕</button>
+    <p class="s-genre" id="s-genre"></p>
+    <h2 id="s-title"></h2>
+    <p class="s-meta" id="s-meta"></p>
+    <p class="s-pre" id="s-pre" hidden></p>
+    <div class="s-body" id="s-body"></div>
+    <div class="s-actions">
+      <button class="btn" id="s-fav">收藏 ♡</button>
+      <button class="btn" id="s-poster">生成诗笺</button>
+    </div>
+    <div class="s-rule"></div>
+    <section class="blk">
+      <h3 class="blk-title">注 释</h3>
+      <ul class="notes" id="s-notes"></ul>
+    </section>
+    <section class="blk">
+      <h3 class="blk-title">译 文</h3>
+      <p class="blk-p" id="s-trans"></p>
+    </section>
+    <section class="blk">
+      <h3 class="blk-title">赏 析</h3>
+      <p class="blk-p" id="s-appr"></p>
+    </section>
+    <section class="blk own">
+      <h3 class="blk-title">我的批注</h3>
+      <textarea id="s-note" rows="3" placeholder="写下你与这首诗的相遇…（自动保存在本机浏览器）"></textarea>
+      <span class="saved" id="s-saved">已保存</span>
+    </section>
+    <div class="seal big" aria-hidden="true"><span>墨</span><span>韵</span></div>
+  </article>
+</div>
+
+<!-- 诗笺海报 -->
+<div class="overlay" id="poster-overlay" hidden>
+  <div class="poster-card" role="dialog" aria-modal="true" aria-label="诗笺预览">
+    <div class="poster-top">
+      <span>诗 笺 预 览</span>
+      <button class="close" id="p-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="poster-frame"><img id="p-img" alt="诗笺图片" /></div>
+    <div class="poster-btns">
+      <a class="btn primary" id="p-dl" download="诗笺.png">下载图片</a>
+      <button class="btn" id="p-back">返回</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const POEMS = [{id:"jingyesi",title:"静夜思",author:"李白",dynasty:"唐",genre:"诗",form:"五言绝句",lines:["床前明月光","疑是地上霜","举头望明月","低头思故乡"],tags:["思乡","月夜"],notes:[["床","井栏。古时井边多围以木栏，故称井床；一说指卧榻。"],["疑是","好像是。"],["举头","抬头。"]],trans:"明亮的月光洒在床前，好像地上凝结了一层白霜。我抬头望着天上的明月，又低下头思念远方的故乡。",appreciation:"全诗只用二十字，却把游子思乡写得淋漓尽致。「疑是地上霜」写月光的清冷，「举头」「低头」两个动作一仰一俯，把由望月到思乡的心理转折全部托出。语言浅白如话，而情味深长，是唐人绝句中最脍炙人口的一首。"},
+{id:"wanglushanpubu",title:"望庐山瀑布",author:"李白",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["日照香炉生紫烟","遥看瀑布挂前川","飞流直下三千尺","疑是银河落九天"],tags:["山水","庐山"],notes:[["香炉","香炉峰，庐山北部山峰。"],["紫烟","日光照射水雾而形成的紫色云烟。"],["挂前川","像一条白练挂在山前的河流上。"],["九天","天的最高处。"]],trans:"阳光照耀着香炉峰，升起紫色的云烟；远远望去，瀑布像一条白练挂在山前的河流上。水流飞泻直下三千尺，让人怀疑是银河从九天之上倾落。",appreciation:"前两句一「生」一「挂」，化动为静，把瀑布写得如悬白绢；后两句以「三千尺」「银河落九天」极尽夸张，想象奇崛，气象雄阔。李白写景往往不滞于形似，而以神采气势取胜，此诗即是明证。"},
+{id:"zaofabaidicheng",title:"早发白帝城",author:"李白",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["朝辞白帝彩云间","千里江陵一日还","两岸猿声啼不住","轻舟已过万重山"],tags:["行旅","长江"],notes:[["白帝","白帝城，在今重庆奉节东。"],["江陵","今湖北荆州。"],["万重山","层层叠叠的山峦。"]],trans:"清晨告别彩云缭绕的白帝城，千里之外的江陵一天就能到达。两岸猿声还在耳边啼个不停，轻快的小船已驶过万重山峦。",appreciation:"此诗作于李白流放夜郎途中遇赦东归之时，全篇洋溢着轻快喜悦。「千里」与「一日」、「猿声啼不住」与「已过万重山」，以时空的急速压缩写舟行之快，也写心境之畅，读来如乘风而下。"},
+{id:"chunwang",title:"春望",author:"杜甫",dynasty:"唐",genre:"诗",form:"五言律诗",lines:["国破山河在","城春草木深","感时花溅泪","恨别鸟惊心","烽火连三月","家书抵万金","白头搔更短","浑欲不胜簪"],tags:["忧国","战乱"],notes:[["国","指国都长安。"],["感时","感伤时局。"],["烽火","战火。连三月，指接连数月。"],["抵","值，相当。"],["浑欲","简直要。"],["不胜簪","插不住簪子。"]],trans:"国都沦陷，山河依旧；春天来了，长安城里草木深深。感伤时局，见花也落泪；怅恨离别，闻鸟也惊心。战火接连数月，一封家书抵得上万两黄金。白发越搔越短，简直插不住发簪了。",appreciation:"开篇「国破」与「山河在」、「城春」与「草木深」两两相形，物是人非之感扑面而来。花鸟本可娱人，此时却「溅泪」「惊心」，是移情于物的名笔。尾联以白发稀疏的细节收束，把忧国思家之苦落到一个衰颓的诗人形象上，沉郁顿挫。"},
+{id:"wangyue",title:"望岳",author:"杜甫",dynasty:"唐",genre:"诗",form:"五言古诗",lines:["岱宗夫如何","齐鲁青未了","造化钟神秀","阴阳割昏晓","荡胸生曾云","决眦入归鸟","会当凌绝顶","一览众山小"],tags:["山水","壮志"],notes:[["岱宗","泰山的尊称。"],["夫","语气词，无实义。"],["齐鲁","泰山北为齐、南为鲁。"],["青未了","青翠之色绵延不尽。"],["钟","聚集。"],["割昏晓","山南向阳为晓，山北背阴为昏，如被山势割开。"],["决眦","睁大眼睛，眼眶欲裂。"],["会当","终当，定要。"]],trans:"泰山到底怎样呢？在齐鲁大地上，青翠的山色绵延不尽。大自然把神奇秀丽都聚在这里，山势高峻，把南北割成黄昏与拂晓。远望层云舒卷，胸中激荡；睁大眼睛追看归鸟，直到眼眶欲裂。终有一天要登上顶峰，俯瞰群山都显得渺小。",appreciation:"全诗无一「望」字而处处写望，由远望、近望到细望层层推进。结句「会当凌绝顶，一览众山小」由景入志，既是登临之愿，也是青年杜甫睥睨天下的胸襟，后世登高诗罕有能及。"},
+{id:"denggao",title:"登高",author:"杜甫",dynasty:"唐",genre:"诗",form:"七言律诗",lines:["风急天高猿啸哀","渚清沙白鸟飞回","无边落木萧萧下","不尽长江滚滚来","万里悲秋常作客","百年多病独登台","艰难苦恨繁霜鬓","潦倒新停浊酒杯"],tags:["悲秋","羁旅"],notes:[["渚","水中的小洲。"],["回","回旋。"],["落木","落叶。"],["百年","指一生。"],["苦恨","极恨，深恨。"],["新停","刚刚停止饮酒（杜甫因病戒酒）。"]],trans:"风急天高，猿啸声声哀切；水清沙白，鸟儿在水洲上盘旋。无边无际的落叶萧萧而下，望不到头的长江滚滚而来。万里漂泊，常作悲秋之客；一生多病，独自登台。历尽艰难，两鬓霜白；穷愁潦倒，刚刚停了酒杯。",appreciation:"首联十四字连用六个意象，句法精工，声调铿锵；颔联「无边」「不尽」把秋景推向阔大苍茫，被视为古今写秋第一名句。颈联八重悲意层层叠加，尾联以「新停浊酒杯」作结，愁到极处而无可排遣，沉郁之至。"},
+{id:"shanjuqiuming",title:"山居秋暝",author:"王维",dynasty:"唐",genre:"诗",form:"五言律诗",lines:["空山新雨后","天气晚来秋","明月松间照","清泉石上流","竹喧归浣女","莲动下渔舟","随意春芳歇","王孙自可留"],tags:["山水","隐逸"],notes:[["暝","傍晚。"],["空山","幽静少人的山。"],["浣女","洗衣的女子。"],["春芳","春天的花草。"],["王孙","原指贵族子弟，此处指隐居之人。"]],trans:"新雨过后，山谷空寂，傍晚的天气已带秋意。明月照在松林之间，清泉从石上流过。竹林喧响，是洗衣女归来；莲叶摇动，是渔舟顺流而下。任凭春花凋谢，我自可留在这山中。",appreciation:"「空山」而有人语，静中有动。「明月松间照，清泉石上流」一静一动、一高一低，声色俱清，是王维「诗中有画」的代表。尾联反用《楚辞》「王孙兮归来」之意，表明归隐之志，自然淡远。"},
+{id:"xiangsi",title:"相思",author:"王维",dynasty:"唐",genre:"诗",form:"五言绝句",lines:["红豆生南国","春来发几枝","愿君多采撷","此物最相思"],tags:["相思","咏物"],notes:[["红豆","相思子，古人常用作相思的信物。"],["南国","南方。"],["采撷","采摘。"]],trans:"红豆生长在南方，春天来了会发出多少新枝？愿你多多采摘它，因为它最能寄托相思。",appreciation:"全诗借红豆寄情，前两句以问句起，亲切如话；后两句直说「此物最相思」，把物与人绾合。语言浅近而情意缠绵，是唐人咏物寄情的绝唱，后世「红豆相思」之典由此深入人心。"},
+{id:"luzhai",title:"鹿柴",author:"王维",dynasty:"唐",genre:"诗",form:"五言绝句",lines:["空山不见人","但闻人语响","返景入深林","复照青苔上"],tags:["山水","幽静"],notes:[["鹿柴","辋川别业中的一处景致，柴同「寨」。"],["返景","夕阳返照的光。"],["复","又。"]],trans:"空寂的山中看不见人影，只听见有人说话的声音。夕阳返照进入深林，又落在青苔上。",appreciation:"二十字写幽静之境，妙在「不见人」而「闻人语」，以有声反衬寂静，愈显山空。「返景」一抹斜晖落在青苔上，光与色都极淡，正是王维晚年澄澈空明心境的写照。"},
+{id:"chunxiao",title:"春晓",author:"孟浩然",dynasty:"唐",genre:"诗",form:"五言绝句",lines:["春眠不觉晓","处处闻啼鸟","夜来风雨声","花落知多少"],tags:["春景","惜春"],notes:[["晓","天亮。"],["不觉晓","不知不觉天已亮。"],["闻","听见。"]],trans:"春夜酣睡，不知不觉天已破晓；醒来只听见处处鸟啼。想起夜里的风雨声声，不知落了多少花。",appreciation:"全诗从「听」写春：鸟啼、风雨，皆不入目而入耳，最后以「花落知多少」一问收束，惜春之情含而不露。语言平易自然，如随口道出，却余味无穷，是五绝中「自然天成」的典范。"},
+{id:"dengguanquelou",title:"登鹳雀楼",author:"王之涣",dynasty:"唐",genre:"诗",form:"五言绝句",lines:["白日依山尽","黄河入海流","欲穷千里目","更上一层楼"],tags:["登临","哲理"],notes:[["鹳雀楼","故址在今山西永济，黄河边的高楼。"],["依","依傍，挨着。"],["穷","穷尽。"],["更","再。"]],trans:"太阳依着山峦落下，黄河奔腾流入大海。想看到千里之外的景色，就要再登上一层楼。",appreciation:"前两句写景，一收一放：白日西沉是收，黄河东流是放，画面壮阔。后两句由景入理，「更上一层楼」既是登楼实写，又成为进取不止的千古格言，理趣与诗情浑然一体。"},
+{id:"liangzhouci_wangzhihuan",title:"凉州词",author:"王之涣",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["黄河远上白云间","一片孤城万仞山","羌笛何须怨杨柳","春风不度玉门关"],tags:["边塞","乡愁"],notes:[["凉州词","乐府曲调名，多写边塞风情。"],["仞","古代长度单位，七尺或八尺为一仞。"],["羌笛","羌族的笛子。"],["杨柳","指《折杨柳》曲，多写离别。"],["玉门关","在今甘肃敦煌西北，古代通西域的要塞。"]],trans:"黄河远远地伸向白云之间，一座孤城矗立在万仞高山之中。羌笛何必吹奏哀怨的《折杨柳》呢？春风原本就吹不到玉门关外。",appreciation:"「黄河远上」与「一片孤城」构成极大反差，边塞的辽阔与孤寂同时呈现。后两句以「春风不度」暗喻朝廷恩泽不及边关，怨而不怒，含蓄深沉，是边塞诗中的绝唱。"},
+{id:"chusai",title:"出塞",author:"王昌龄",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["秦时明月汉时关","万里长征人未还","但使龙城飞将在","不教胡马度阴山"],tags:["边塞","怀古"],notes:[["龙城飞将","指汉代名将李广，匈奴称其为「飞将军」。"],["但使","只要。"],["不教","不让。"],["胡马","指侵扰边境的骑兵。"],["阴山","在今内蒙古中部，汉时为抵御匈奴的屏障。"]],trans:"还是秦汉时的明月，还是秦汉时的边关，万里出征的将士却不见回还。只要有李广那样的飞将军在，就不会让胡人的骑兵越过阴山。",appreciation:"首句「秦时明月汉时关」互文见义，把边关明月拉到千年之前，历史感厚重。后两句借思念良将而讽当世无良将，悲慨中含豪气，明人推为唐人七绝的压卷之作。"},
+{id:"fengqiaoyebo",title:"枫桥夜泊",author:"张继",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["月落乌啼霜满天","江枫渔火对愁眠","姑苏城外寒山寺","夜半钟声到客船"],tags:["羁旅","夜景"],notes:[["枫桥","在今江苏苏州阊门外。"],["渔火","渔船上的灯火。"],["姑苏","苏州的别称。"],["寒山寺","在枫桥附近，始建于南朝。"]],trans:"月亮落下，乌鸦啼叫，寒霜满天；江边的枫树与渔火相对，伴我愁眠。姑苏城外那座寒山寺，半夜的钟声传到了客船。",appreciation:"全诗以「愁眠」为眼，月落、乌啼、霜天、渔火、钟声，诸般意象围绕一个不眠的旅人展开。末句「夜半钟声到客船」以声写静，余韵悠长，使寒山寺与枫桥从此成为千古名胜。"},
+{id:"jinse",title:"锦瑟",author:"李商隐",dynasty:"唐",genre:"诗",form:"七言律诗",lines:["锦瑟无端五十弦","一弦一柱思华年","庄生晓梦迷蝴蝶","望帝春心托杜鹃","沧海月明珠有泪","蓝田日暖玉生烟","此情可待成追忆","只是当时已惘然"],tags:["感怀","朦胧"],notes:[["锦瑟","装饰华美的瑟。"],["无端","没来由。"],["柱","瑟上系弦的柱。"],["庄生晓梦","用《庄子》庄周梦蝶事。"],["望帝","蜀王杜宇，死后化为杜鹃。"],["珠有泪","传说鲛人泣泪成珠。"],["蓝田","山名，产美玉。"],["惘然","迷惘若失的样子。"]],trans:"锦瑟啊，你为什么偏偏有五十根弦？每一弦一柱都让我追忆起逝去的年华。庄周在晓梦中化作蝴蝶，望帝把春心托付给杜鹃。沧海月明，鲛人泣泪成珠；蓝田日暖，良玉生烟。这份情感何须等到追忆时才觉珍贵？只是当时就已惘然若失了。",appreciation:"此诗以锦瑟起兴，中间四句连用庄生梦蝶、望帝啼鹃、鲛人泣珠、蓝田玉烟四个典故，意象瑰丽而意旨朦胧，历来有悼亡、自伤、咏物诸说。尾联「此情可待成追忆，只是当时已惘然」把人生中说不清的怅惘一语道尽，是李商隐诗中最耐咀嚼的名句。"},
+{id:"yeyujibei",title:"夜雨寄北",author:"李商隐",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["君问归期未有期","巴山夜雨涨秋池","何当共剪西窗烛","却话巴山夜雨时"],tags:["思念","夜雨"],notes:[["寄北","寄给北方的亲友。"],["巴山","泛指巴蜀一带。"],["何当","何时能够。"],["却话","回头再说。"]],trans:"你问我归期，我还没有准期；巴山的夜雨涨满了秋池。什么时候才能与你同坐西窗下剪烛夜谈，回头再说说今夜巴山夜雨中的思念。",appreciation:"前两句实写眼前，后两句虚写未来，以「巴山夜雨」重出而时空回环，把今日之苦与来日之甜对照。四句诗如两幅画面叠印，含蓄深婉，是「以乐景写哀」的反向用法——以想象中的团聚反衬此刻的孤寂。"},
+{id:"qingming",title:"清明",author:"杜牧",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["清明时节雨纷纷","路上行人欲断魂","借问酒家何处有","牧童遥指杏花村"],tags:["节令","行旅"],notes:[["清明","节气名，在公历四月五日前后。"],["断魂","形容极度伤感。"],["借问","请问。"],["杏花村","杏花深处的村庄。"]],trans:"清明时节细雨纷纷，路上的行人个个愁绪满怀。请问哪里有酒家可以歇脚？牧童远远地指向杏花深处的村庄。",appreciation:"前两句写景写情，雨纷纷与欲断魂相映；后两句一问一指，以牧童的悠然反衬行人的愁闷，画面清新而有生活气息。全诗明白如话，却把清明时节的氛围写足，千年来家喻户晓。"},
+{id:"youzhiyin",title:"游子吟",author:"孟郊",dynasty:"唐",genre:"诗",form:"五言古诗",lines:["慈母手中线","游子身上衣","临行密密缝","意恐迟迟归","谁言寸草心","报得三春晖"],tags:["母爱","亲情"],notes:[["游子","离家远游的人。"],["临行","临出发时。"],["寸草心","小草嫩芽，喻子女微薄的心意。"],["三春晖","春天的阳光，喻母爱。"]],trans:"慈母手中拿着针线，为远行的儿子缝制衣裳。临行前密密地缝了又缝，只怕儿子迟迟不归。谁说小草般微薄的心意，能报答得了春天阳光般的母爱呢？",appreciation:"全诗不事雕琢，只取「密密缝」一个动作，就把母亲的牵挂写尽。末二句以「寸草」比子女、「三春晖」比母爱，悬殊对照，感激与愧疚并生。苏轼称其「诗从肺腑出，出辄愁肺腑」，此诗足当之。"},
+{id:"songyuaner",title:"送元二使安西",author:"王维",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["渭城朝雨浥轻尘","客舍青青柳色新","劝君更尽一杯酒","西出阳关无故人"],tags:["送别","友情"],notes:[["元二","作者的友人元常，排行第二。"],["使","出使。"],["安西","安西都护府，治所在今新疆库车。"],["渭城","今陕西咸阳。"],["浥","湿润。"],["阳关","在今甘肃敦煌西南。"]],trans:"渭城的朝雨润湿了轻尘，客舍旁的柳树青翠一新。请你再干一杯酒吧，向西出了阳关，就再没有老朋友了。",appreciation:"前两句写送别之景，朝雨、柳色清新明丽，反衬离情；后两句以「更尽一杯酒」的劝酒动作，把千言万语压进一杯之中。「西出阳关无故人」平白如话，却道尽远行的孤寂。此诗后被谱为《阳关三叠》，成为送别曲的绝唱。"},
+{id:"huanghelousong",title:"黄鹤楼送孟浩然之广陵",author:"李白",dynasty:"唐",genre:"诗",form:"七言绝句",lines:["故人西辞黄鹤楼","烟花三月下扬州","孤帆远影碧空尽","唯见长江天际流"],tags:["送别","友情"],notes:[["故人","老朋友，指孟浩然。"],["西辞","黄鹤楼在扬州之西，故云西辞。"],["烟花","形容春天繁花似锦的景象。"],["碧空尽","消失在碧蓝的天际。"],["唯见","只见。"]],trans:"老朋友在黄鹤楼与我辞别，在这烟花三月顺流东下扬州。孤帆的影子渐渐消失在碧空尽头，只看见长江浩浩荡荡流向天边。",appreciation:"前两句点明时地，烟花三月的明丽与送别的怅惘相映。后两句不写离愁而只写目送：帆影已尽，唯余江水，情随景远，余味无穷。「唯见长江天际流」一句，把李白对友人的深情写得开阔而不伤感。"},
+{id:"shuidiaogetou",title:"水调歌头·明月几时有",author:"苏轼",dynasty:"宋",genre:"词",form:"水调歌头",lines:["明月几时有","把酒问青天","不知天上宫阙","今夕是何年","我欲乘风归去","又恐琼楼玉宇","高处不胜寒","起舞弄清影","何似在人间","转朱阁低绮户","照无眠","不应有恨","何事长向别时圆","人有悲欢离合","月有阴晴圆缺","此事古难全","但愿人长久","千里共婵娟"],split:5,tags:["中秋","怀人"],notes:[["把酒","端起酒杯。"],["宫阙","宫殿。"],["不胜","禁受不住。"],["朱阁","朱红色的楼阁。"],["绮户","雕花的门窗。"],["婵娟","形容月色美好，代指月亮。"]],trans:"明月是从什么时候开始有的呢？我端起酒杯问青天。不知天上的宫殿，今晚是何年何月。我想乘风回到天上，又恐怕琼楼玉宇太高，经受不住寒冷。起身舞蹈，玩赏着清朗的月影，哪里比得上人间？月光转过朱红的楼阁，低低照进雕花的窗户，照着不眠的人。月亮不该对人有什么怨恨吧，为什么总在人们离别时才圆？人有悲欢离合，月有阴晴圆缺，这种事自古就难以周全。只愿人长久平安，即使相隔千里，也能共赏这一轮明月。",appreciation:"此为苏轼中秋怀弟之作。上片由问月而起，把酒问天，想乘风归去又觉人间温暖，「起舞弄清影，何似在人间」一句由出世转为入世。下片由月照无眠转入哲理，以「人有悲欢离合，月有阴晴圆缺」把个人怅惘升华为对人生常理的体认，末以「但愿人长久，千里共婵娟」作结，旷达温厚，被誉为「中秋词，自东坡一出，余词尽废」。"},
+{id:"niannujiaochibi",title:"念奴娇·赤壁怀古",author:"苏轼",dynasty:"宋",genre:"词",form:"念奴娇",lines:["大江东去","浪淘尽千古风流人物","故垒西边","人道是三国周郎赤壁","乱石穿空","惊涛拍岸","卷起千堆雪","江山如画","一时多少豪杰","遥想公瑾当年","小乔初嫁了","雄姿英发","羽扇纶巾","谈笑间樯橹灰飞烟灭","故国神游","多情应笑我","生华发","人生如梦","一尊还酹江月"],split:9,tags:["怀古","豪放"],notes:[["大江","长江。"],["故垒","旧时的营垒。"],["周郎","周瑜，赤壁之战时年仅二十四岁。"],["纶巾","青丝带做的头巾。"],["樯橹","桅杆与船桨，借指曹军战船。"],["华发","花白的头发。"],["酹","把酒洒在地上，以示祭奠。"]],trans:"长江滚滚向东流去，浪涛淘尽了千古以来的风流人物。旧营垒的西边，人们说是三国时周瑜大破曹军的赤壁。乱石穿空而起，惊涛拍击江岸，卷起千堆雪浪。江山如画，一时之间涌现了多少豪杰。遥想周瑜当年，小乔刚刚嫁给他，英姿勃发，手执羽扇头戴纶巾，谈笑之间，曹军战船便灰飞烟灭。神游故国，多情的人应笑我早生华发。人生如梦，还是举起一杯酒，洒向江中的明月吧。",appreciation:"开篇「大江东去」如天风海雨，把万里长江与千年历史一笔扫过。上片写赤壁雄奇之景，字字如画；下片写周瑜少年得意，反衬自身老大无成。「谈笑间，樯橹灰飞烟灭」写英雄气度，举重若轻，是豪放词典范。结句「人生如梦，一尊还酹江月」由激越转苍凉，是苏轼在贬谪中特有的旷达与无奈。"},
+{id:"dingfengbo",title:"定风波·莫听穿林打叶声",author:"苏轼",dynasty:"宋",genre:"词",form:"定风波",pre:"三月七日，沙湖道中遇雨，雨具先去，同行皆狼狈，余独不觉。已而遂晴，故作此。",lines:["莫听穿林打叶声","何妨吟啸且徐行","竹杖芒鞋轻胜马","谁怕","一蓑烟雨任平生","料峭春风吹酒醒","微冷山头斜照却相迎","回首向来萧瑟处","归去也无风雨也无晴"],split:4,tags:["旷达","人生"],notes:[["沙湖","地名，在黄州东南。"],["吟啸","吟诗长啸。"],["芒鞋","草鞋。"],["蓑","蓑衣。"],["料峭","形容微寒。"],["萧瑟","风雨声。"]],trans:"三月七日，在去沙湖的路上遇到下雨，雨具先被带走了，同行的人都狼狈不堪，唯独我不觉得。一会儿天晴了，就写了这首词。不要理会那穿透树林打在叶上的雨声，不妨一边吟咏长啸一边慢慢前行。竹杖草鞋比骑马还轻快，怕什么？一身蓑衣，任凭平生风雨。料峭的春风把我的酒意吹醒，微觉寒冷，山头斜阳却已相迎。回头看看刚才风雨萧瑟的地方，回去吧，既无风雨也无晴。",appreciation:"小序已把情景交代清楚。上片以「莫听」「何妨」「谁怕」三处顿挫，写面对风雨的从容；下片由雨过天晴悟出「也无风雨也无晴」，超越了晴雨之分，也就超越了人生得失荣辱。全词借一场寻常春雨，写尽旷达胸襟，是苏轼黄州时期的精神自画像。"},
+{id:"jiangchengzi",title:"江城子·乙卯正月二十日夜记梦",author:"苏轼",dynasty:"宋",genre:"词",form:"江城子",lines:["十年生死两茫茫","不思量自难忘","千里孤坟","无处话凄凉","纵使相逢应不识","尘满面鬓如霜","夜来幽梦忽还乡","小轩窗正梳妆","相顾无言","惟有泪千行","料得年年肠断处","明月夜短松冈"],split:6,tags:["悼亡","怀人"],notes:[["乙卯","宋神宗熙宁八年（1075）。"],["千里孤坟","苏轼妻子王弗葬于眉山，其时作者在密州，故云。"],["小轩窗","小屋的窗前。"],["短松冈","长着矮松的山冈，指亡妻墓地。"]],trans:"你我生死相隔已整整十年，即使不去思念，也终究难忘。你的孤坟远在千里之外，我无处诉说心中的凄凉。纵使相逢，你大概也认不出我了——我满面风尘，两鬓如霜。昨夜幽梦中忽然回到故乡，见你正在小屋窗前梳妆。你我相顾无言，只有泪落千行。想来年年令我肝肠寸断的地方，就是那明月之夜、矮松冈上。",appreciation:"这是苏轼悼念亡妻王弗的名作。「十年生死两茫茫」一句平直而起，悲意已满纸。「不思量，自难忘」六字，写思念之深而不自知。「相顾无言，惟有泪千行」以无声胜有声，是悼亡词中最动人的一幕。全词不假雕饰，以家常语写至情，故能感人至深。"},
+{id:"rumengling",title:"如梦令·常记溪亭日暮",author:"李清照",dynasty:"宋",genre:"词",form:"如梦令",lines:["常记溪亭日暮","沉醉不知归路","兴尽晚回舟","误入藕花深处","争渡争渡","惊起一滩鸥鹭"],tags:["少女","游赏"],notes:[["溪亭","溪边的亭子。"],["藕花","荷花。"],["争渡","抢着划船，一说「怎么渡」。"],["鸥鹭","水鸥与白鹭。"]],trans:"常常记起那次在溪亭游玩，直到日暮，喝醉了竟忘了回去的路。尽兴之后夜里划船回去，却误入荷花深处。抢着划呀，抢着划呀，惊起了满滩的鸥鹭。",appreciation:"全词仅三十三字，却是一幅生动的少女游赏图。「误入藕花深处」写迷路，「争渡，争渡」叠句写慌乱，末句「惊起一滩鸥鹭」以动衬静，画面顿然飞动。李清照早年词笔轻灵明快，此篇最见天真烂漫之趣。"},
+{id:"shengshengman",title:"声声慢·寻寻觅觅",author:"李清照",dynasty:"宋",genre:"词",form:"声声慢",lines:["寻寻觅觅","冷冷清清","凄凄惨惨戚戚","乍暖还寒时候","最难将息","三杯两盏淡酒","怎敌他晚来风急","雁过也正伤心","却是旧时相识","满地黄花堆积","憔悴损","如今有谁堪摘","守着窗儿","独自怎生得黑","梧桐更兼细雨","到黄昏点点滴滴","这次第","怎一个愁字了得"],split:9,tags:["愁绪","国破家亡"],notes:[["将息","调养休息。"],["晚来风急","傍晚的急风。"],["旧时相识","指从前为作者传书的雁。"],["黄花","菊花。"],["憔悴损","憔悴得厉害。"],["怎生","怎样。"],["次第","光景，情形。"]],trans:"我四处寻觅，却只见冷冷清清，心里凄凄惨惨戚戚。天气忽暖忽寒的时候，最难调养歇息。三杯两盏淡酒，怎能抵挡傍晚的急风？雁儿飞过，正令人伤心，原来是旧时为我传书的相识。满地菊花堆积，都已憔悴不堪，如今还有谁来采摘？守着窗儿，独自一人怎样捱到天黑！梧桐树上又下起细雨，到黄昏点点滴滴。这般光景，哪里是一个「愁」字说得尽的！",appreciation:"开篇连用十四个叠字，由动作（寻觅）到环境（冷清）到心境（凄惨戚戚），层层递进，声情并茂，为词史奇笔。全词以淡酒、急风、过雁、黄花、梧桐、细雨层层铺写愁绪，结句「怎一个愁字了得」戛然而止，把国破家亡、夫死漂泊的万般苦楚都压在这一句里，沉痛至极。"},
+{id:"yijianmei",title:"一剪梅·红藕香残玉簟秋",author:"李清照",dynasty:"宋",genre:"词",form:"一剪梅",lines:["红藕香残玉簟秋","轻解罗裳","独上兰舟","云中谁寄锦书来","雁字回时","月满西楼","花自飘零水自流","一种相思","两处闲愁","此情无计可消除","才下眉头","却上心头"],split:6,tags:["相思","离别"],notes:[["红藕","荷花。"],["玉簟","光滑如玉的竹席。"],["罗裳","丝绸衣裙。"],["兰舟","木兰木造的船，泛指小船。"],["锦书","书信。"],["雁字","雁群飞行时排成的行列。"]],trans:"荷花凋谢，竹席已凉，秋意渐浓。我轻轻解开罗裙，独自登上小船。仰头望天，谁会从云中寄来书信？等到雁群飞回时，月光已经洒满西楼。花儿自顾飘落，水自顾流淌。同一种相思，分在两处闲愁。这份情意无计可消除，刚刚从眉间落下，又涌上心头。",appreciation:"上片写秋日独游，由「红藕香残」起兴，以「雁字回时，月满西楼」写盼书不至的怅望，清丽而含蓄。下片「花自飘零水自流」以物之无情反衬人之有情，「一种相思，两处闲愁」写两地同心，最为人称道。结句「才下眉头，却上心头」把抽象的愁写得可触可感，是李清照最负盛名的警句之一。"},
+{id:"yulinling",title:"雨霖铃·寒蝉凄切",author:"柳永",dynasty:"宋",genre:"词",form:"雨霖铃",lines:["寒蝉凄切","对长亭晚","骤雨初歇","都门帐饮无绪","留恋处兰舟催发","执手相看泪眼","竟无语凝噎","念去去千里烟波","暮霭沉沉楚天阔","多情自古伤离别","更那堪冷落清秋节","今宵酒醒何处","杨柳岸晓风残月","此去经年","应是良辰好景虚设","便纵有千种风情","更与何人说"],split:9,tags:["离别","羁旅"],notes:[["长亭","古代道旁供行人休息、送别的亭子。"],["都门","京城城门。"],["帐饮","在郊外设帐饯行。"],["凝噎","喉咙哽咽，说不出话。"],["暮霭","傍晚的云气。"],["楚天","南方的天空。"],["经年","一年又一年。"],["风情","情意，情怀。"]],trans:"寒蝉凄切地叫着，面对长亭，已是傍晚，一阵急雨刚刚停歇。在京城门外设帐饯别，却毫无心绪，正留恋不舍时，船家已催着出发。握着她的手相看泪眼，竟哽咽得说不出话。想到这一去，千里烟波浩渺，暮霭沉沉，楚地天空辽阔。自古多情的人最伤离别，更何况在这冷落的清秋时节。今夜酒醒时身在何处？恐怕是杨柳岸边，晨风残月之中。这一去经年累月，纵有良辰美景也形同虚设。纵然有千种风情，又能对谁诉说呢？",appreciation:"上片写离别现场，从寒蝉、长亭、骤雨写到帐饮无绪、兰舟催发，再到「执手相看泪眼，竟无语凝噎」，层层推进，如电影特写。下片悬想别后，「今宵酒醒何处？杨柳岸，晓风残月」以景结情，凄清入骨，被誉为「古今俊句」。全词铺叙展衍，是柳永慢词的代表作，也是宋词由小令向长调发展的里程碑。"},
+{id:"qingyuan",title:"青玉案·元夕",author:"辛弃疾",dynasty:"宋",genre:"词",form:"青玉案",lines:["东风夜放花千树","更吹落星如雨","宝马雕车香满路","凤箫声动","玉壶光转","一夜鱼龙舞","蛾儿雪柳黄金缕","笑语盈盈暗香去","众里寻他千百度","蓦然回首","那人却在","灯火阑珊处"],split:7,tags:["元宵","寻人"],notes:[["花千树","形容灯火如千树花开。"],["宝马雕车","华贵的车马。"],["凤箫","箫的美称。"],["玉壶","指月亮，一说指精美的灯。"],["鱼龙舞","鱼灯、龙灯的舞蹈。"],["蛾儿雪柳","宋代妇女元宵所戴的饰物。"],["暗香","女子身上的香气。"],["阑珊","零落稀疏。"]],trans:"东风一夜吹开千树灯火，又把流星般的焰火吹落如雨。宝马雕车经过，满路飘香。箫声悠扬，月光流转，鱼龙灯舞了一夜。女子头戴蛾儿雪柳等饰物，笑语盈盈地带着暗香走过。我在人群中找了她千百回，忽然回头，那人却站在灯火零落的幽暗处。",appreciation:"上片极写元宵夜的繁华：灯火如花如雨，车马香尘，鱼龙曼舞，全用热闹笔。下片忽然转出「众里寻他千百度」，那人不慕繁华，独立于「灯火阑珊处」。前人评此境为「古今成大事业、大学问者」的第三重境界。热闹与清冷相反相成，寄寓了词人不随流俗的孤高。"},
+{id:"pozhenzi",title:"破阵子·为陈同甫赋壮词以寄之",author:"辛弃疾",dynasty:"宋",genre:"词",form:"破阵子",lines:["醉里挑灯看剑","梦回吹角连营","八百里分麾下炙","五十弦翻塞外声","沙场秋点兵","马作的卢飞快","弓如霹雳弦惊","了却君王天下事","赢得生前身后名","可怜白发生"],split:5,tags:["爱国","壮志"],notes:[["陈同甫","陈亮，字同甫，与辛弃疾为好友。"],["八百里","指牛。一说形容军营广阔。麾下，部下。"],["五十弦","泛指乐器。翻，演奏。"],["的卢","一种烈性的快马。"],["了却","完成。"],["可怜","可惜。"]],trans:"醉梦里挑亮灯火端详宝剑，梦醒时听见军营中号角连天。把烤熟的牛肉分给部下，让乐器奏起塞外的雄壮军歌，这是秋天在沙场上大阅兵。战马像的卢一样飞驰，弓弦如霹雳般惊响。完成君王收复失地的大业，赢得生前身后的英名。可惜如今白发已生！",appreciation:"全词前九句一气贯注，写梦中的军旅豪情：看剑、分炙、奏乐、点兵、跃马、张弓，最后「了却君王天下事」把壮志推向高峰。忽然「可怜白发生」五字陡转，把前面所有的雄壮一笔击碎，梦醒后的现实对照之下，悲凉更甚。以壮语写悲，是辛弃疾最擅长的笔法。"},
+{id:"xijiangyue",title:"西江月·夜行黄沙道中",author:"辛弃疾",dynasty:"宋",genre:"词",form:"西江月",lines:["明月别枝惊鹊","清风半夜鸣蝉","稻花香里说丰年","听取蛙声一片","七八个星天外","两三点雨山前","旧时茅店社林边","路转溪桥忽见"],split:4,tags:["田园","夏夜"],notes:[["黄沙","黄沙岭，在今江西上饶境内。"],["别枝","离开枝头，一说指斜伸的树枝。"],["社林","土地庙周围的树林。社，土地庙。"],["见","同「现」，出现。"]],trans:"明月升起，惊飞了枝头的乌鹊；清风吹来，半夜里蝉鸣阵阵。稻花飘香，人们谈论着丰收年景，耳边传来一片蛙声。天边挂着七八颗星，山前落下两三点雨。旧时那家茅草店在社林边，转过溪桥，忽然就出现在眼前。",appreciation:"全词写夏夜行路所见，明月、惊鹊、清风、鸣蝉、稻香、蛙声，声色俱全，充满乡土气息。「稻花香里说丰年」一句，把丰收的喜悦写得温润可亲。下片写星疏雨微，正担心淋雨，忽见茅店，一个「忽」字，惊喜之情跃然纸上，是宋词中难得的田园小品。"},
+{id:"manjianghong",title:"满江红·怒发冲冠",author:"岳飞",dynasty:"宋",genre:"词",form:"满江红",lines:["怒发冲冠","凭栏处潇潇雨歇","抬望眼","仰天长啸","壮怀激烈","三十功名尘与土","八千里路云和月","莫等闲白了少年头","空悲切","靖康耻","犹未雪","臣子恨","何时灭","驾长车","踏破贺兰山缺","壮志饥餐胡虏肉","笑谈渴饮匈奴血","待从头收拾旧山河","朝天阙"],split:9,tags:["爱国","壮志"],notes:[["怒发冲冠","头发直竖，顶起帽子。"],["凭栏","倚着栏杆。"],["啸","撮口发出长而清越的声音。"],["三十功名","三十岁左右建立的功业。"],["等闲","轻易，白白地。"],["靖康耻","宋钦宗靖康二年（1127）金兵攻陷汴京，掳走徽、钦二帝。"],["贺兰山","在今宁夏境内，此处泛指敌境。"],["天阙","皇帝的宫阙。"]],trans:"愤怒得头发直竖，顶起帽子，倚着栏杆，潇潇风雨刚刚停歇。我抬起眼睛望天，仰天长啸，满腔壮志激烈难平。三十年来建立的功名不过尘土一般，八千里征战路上披星戴月。切莫白白让少年头变白，徒然悲切。靖康之耻还未洗雪，臣子的仇恨何时才能消灭？我驾车长驱，踏破贺兰山隘。壮志饥餐敌人的肉，笑谈渴饮敌人的血。待到从头收复旧日山河，再朝拜宫阙。",appreciation:"此词以「怒发冲冠」开篇，一股忠愤之气扑面而来。「三十功名尘与土，八千里路云和月」把苦战与淡泊并写，「莫等闲白了少年头」既是自勉也是警世。「饥餐」「渴饮」之语令人震撼，尾句「待从头收拾旧山河，朝天阙」把全词推向高潮，忠义之气凛然，千载之下犹有金石声。"},
+{id:"queqiaoxian",title:"鹊桥仙·纤云弄巧",author:"秦观",dynasty:"宋",genre:"词",form:"鹊桥仙",lines:["纤云弄巧","飞星传恨","银汉迢迢暗度","金风玉露一相逢","便胜却人间无数","柔情似水","佳期如梦","忍顾鹊桥归路","两情若是久长时","又岂在朝朝暮暮"],split:5,tags:["七夕","爱情"],notes:[["纤云弄巧","纤细的云彩变幻出各种巧妙的花样。"],["飞星","指牵牛星、织女星。"],["银汉","银河。"],["金风玉露","秋风白露，指秋日相逢之时。"],["忍顾","怎忍心回头看。"],["朝朝暮暮","朝夕相处。"]],trans:"纤云变幻出巧妙的花样，流星传递着离愁别恨，牛郎织女渡过迢迢银河相会。在秋风白露中一年一度的相逢，便胜过人间无数次的相聚。柔情似水般缠绵，佳期如梦般短暂，怎忍心去看那鹊桥归路。只要两情长久不变，又何必一定要朝夕相守呢？",appreciation:"首三句以「弄巧」「传恨」「暗度」写七夕相会，笔致空灵。上片以「金风玉露一相逢，便胜却人间无数」翻新立意，把相逢的短暂升华为珍贵。下片「柔情似水，佳期如梦」写缠绵与怅惘，末二句「两情若是久长时，又岂在朝朝暮暮」以议论作结，翻出爱情真谛，格调高朗，成为千古传诵的名句。"},
+{id:"yumeiren",title:"虞美人·春花秋月何时了",author:"李煜",dynasty:"宋",genre:"词",form:"虞美人",lines:["春花秋月何时了","往事知多少","小楼昨夜又东风","故国不堪回首月明中","雕栏玉砌应犹在","只是朱颜改","问君能有几多愁","恰似一江春水向东流"],split:4,tags:["亡国","愁绪"],notes:[["了","终结。"],["故国","指南唐。"],["雕栏玉砌","雕花的栏杆，玉石砌的台阶，指南唐宫殿。"],["朱颜改","红润的脸色衰老，一说指江山易主。"],["几多","多少。"]],trans:"春花秋月年年如此，什么时候才是尽头？往事又知道多少呢。小楼昨夜又吹来东风，明月之下，故国不堪回首。雕栏玉砌的宫殿应该还在吧，只是当年的人已容颜改换。问我有多少愁恨？就像那一江春水滚滚向东流去。",appreciation:"此词为李煜亡国被囚汴京时所作，开篇「春花秋月何时了」以乐景写哀，怨问天地，奇绝而沉痛。「雕栏玉砌应犹在，只是朱颜改」以物是人非作比，两句含着无限沧桑。结句「问君能有几多愁？恰似一江春水向东流」以水喻愁，既见愁之深长，又见愁之奔涌，遂成千古绝唱，王国维称李后主词「真所谓以血书者也」。"},
+{id:"busuanzi_yongmei",title:"卜算子·咏梅",author:"陆游",dynasty:"宋",genre:"词",form:"卜算子",lines:["驿外断桥边","寂寞开无主","已是黄昏独自愁","更著风和雨","无意苦争春","一任群芳妒","零落成泥碾作尘","只有香如故"],split:4,tags:["咏物","孤高"],notes:[["驿","驿站，古代供传递公文的人休息的地方。"],["无主","无人照管。"],["更著","又遭受。"],["一任","任凭。"],["碾","碾压。"]],trans:"驿站之外的断桥边，梅花寂寞地开放，无人照管。已是黄昏时分，独自发愁，又遭受风吹雨打。它无意费力去争春斗艳，任凭百花嫉妒。即使凋零成泥、被碾作尘土，只有那清香还和从前一样。",appreciation:"上片写梅花的处境：驿外断桥、黄昏风雨，层层写其孤独冷落。下片写梅花的品格：「无意苦争春」言不慕荣华，「零落成泥碾作尘，只有香如故」言纵遭摧折而气节不改。陆游一生力主抗金，屡遭排挤，此词以梅自况，托物言志，写尽了志士的孤高与坚贞。"},
+{id:"sumuzhe",title:"苏幕遮·怀旧",author:"范仲淹",dynasty:"宋",genre:"词",form:"苏幕遮",lines:["碧云天","黄叶地","秋色连波","波上寒烟翠","山映斜阳天接水","芳草无情","更在斜阳外","黯乡魂","追旅思","夜夜除非","好梦留人睡","明月楼高休独倚","酒入愁肠","化作相思泪"],split:7,tags:["秋景","思乡"],notes:[["寒烟翠","水面弥漫着碧色的寒雾。"],["黯乡魂","因思乡而神魂黯然。"],["旅思","羁旅的情思。"],["好梦留人睡","只有好梦才能留住人安睡。"],["休","不要。"]],trans:"碧空万里浮着白云，黄叶铺满大地。秋色连着一江碧波，波上笼罩着翠色的寒烟。远山映着斜阳，水天相接，无情的芳草一直绵延到斜阳之外。思乡之情令人黯然，羁旅愁思紧追不舍。除非夜夜都有好梦，才能让人安睡。明月当空莫要独自登楼倚望，那酒入愁肠，只会化作相思的泪水。",appreciation:"上片纯写秋景，「碧云天，黄叶地」起得高远，色彩明丽；「秋色连波，波上寒烟翠」由天及地、由远及近，层层铺展。下片转入抒情，「黯乡魂，追旅思」直抒胸臆，末以「酒入愁肠，化作相思泪」作结，情至深而语极自然，化用李白「举杯消愁」而更见婉曲。王实甫《西厢记》化用此词前四句，可见其影响。"},
+{id:"tianjingsha_qiusi",title:"天净沙·秋思",author:"马致远",dynasty:"元",genre:"曲",form:"天净沙",lines:["枯藤老树昏鸦","小桥流水人家","古道西风瘦马","夕阳西下","断肠人在天涯"],tags:["羁旅","秋景"],notes:[["昏鸦","黄昏时归巢的乌鸦。"],["古道","古老荒凉的道路。"],["断肠人","形容悲伤到极点的人。"],["天涯","天边，指极远的地方。"]],trans:"枯藤缠绕着老树，树上栖着黄昏归巢的乌鸦。小桥下流水潺潺，旁边有几户人家。荒凉的古道上，西风劲吹，一匹瘦马缓缓前行。夕阳向西沉落，悲伤的游子还漂泊在天涯。",appreciation:"全曲仅二十八字，连用九个名词性意象，不用一个动词，却把秋日傍晚的羁旅愁思写得浓重如画。「枯藤」「老树」「昏鸦」一片衰败，「小桥流水人家」忽又温馨，反衬游子之孤独；末句「断肠人在天涯」点破主旨，情与景合。周德清推之为「秋思之祖」，元曲小令中无可争议的绝唱。"},
+{id:"shanpoyang_tongguan",title:"山坡羊·潼关怀古",author:"张养浩",dynasty:"元",genre:"曲",form:"山坡羊",lines:["峰峦如聚","波涛如怒","山河表里潼关路","望西都意踌躇","伤心秦汉经行处","宫阙万间都做了土","兴百姓苦","亡百姓苦"],split:6,tags:["怀古","讽喻"],notes:[["潼关","在今陕西潼关县，古为兵家必争之地。"],["山河表里","外有黄河，内有华山，地势险要。"],["西都","长安。"],["踌躇","心绪不宁，感慨万千。"],["经行处","经过的地方。"],["宫阙","宫殿。"]],trans:"峰峦像聚集在一起，波涛像发怒一般，潼关一带外有黄河、内有华山，地势险要。遥望西都长安，心中感慨万千。令人伤心的是秦汉行经的地方，千万间宫殿都化作了尘土。兴，百姓苦；亡，百姓苦。",appreciation:"开篇「峰峦如聚，波涛如怒」两句写潼关地势，一「聚」一「怒」赋予山水以人的气势，笔力雄劲有力。中间由怀古转到现实，昔日「宫阙万间」如今「都做了土」，兴亡之感沉痛。末二句「兴，百姓苦；亡，百姓苦」一针见血，把历朝兴亡的代价归结到百姓身上，见识高卓，是元曲中最有思想分量的名句之一。"},
+{id:"tianjingsha_chun",title:"天净沙·春",author:"白朴",dynasty:"元",genre:"曲",form:"天净沙",lines:["春山暖日和风","阑干楼阁帘栊","杨柳秋千院中","啼莺舞燕","小桥流水飞红"],tags:["春景","闲适"],notes:[["帘栊","带帘子的窗户。栊，窗棂。"],["飞红","落花。"]],trans:"春山明丽，暖日和煦，微风轻拂；楼阁上倚着栏杆，窗上挂着帘子。院中杨柳依依，秋千轻荡。黄莺啼鸣，燕儿飞舞，小桥下流水潺潺，落花随水飘飞。",appreciation:"与马致远《天净沙·秋思》同为「天净沙」曲牌，却一悲一喜。全曲由远及近、由静到动，春山、暖日、和风、楼阁、杨柳、秋千，最后以「啼莺舞燕」「流水飞红」点活全篇，明媚轻快，充满生机，可见同一曲调可以写出全然不同的境界。"},
+{id:"sikuaiyu",title:"四块玉·别情",author:"关汉卿",dynasty:"元",genre:"曲",form:"四块玉",lines:["自送别心难舍","一点相思几时绝","凭阑袖拂杨花雪","溪又斜山又遮","人去也"],tags:["送别","相思"],notes:[["凭阑","倚着栏杆。"],["杨花雪","柳絮如雪般飘飞。"],["斜","指溪流曲折。"],["遮","遮挡。"]],trans:"自从送别之后，心中实在难以割舍，这一点相思什么时候才能断绝？倚着栏杆，用衣袖拂去如雪的柳絮。溪流曲折，山峦遮挡，人已经远去了。",appreciation:"小令写别后相思，语浅而情深。「凭阑袖拂杨花雪」一句，以拂柳絮的小动作写百无聊赖的心绪，极为传神。末三句「溪又斜，山又遮，人去也」蝉联而下，层层递进，把望而不见、人已远去的怅惘写得悠长不绝。"},
+{id:"guanju",title:"关雎",author:"佚名",dynasty:"先秦",genre:"诗",form:"诗经·国风",lines:["关关雎鸠在河之洲","窈窕淑女君子好逑","参差荇菜左右流之","窈窕淑女寤寐求之","求之不得寤寐思服","悠哉悠哉辗转反侧","参差荇菜左右采之","窈窕淑女琴瑟友之","参差荇菜左右芼之","窈窕淑女钟鼓乐之"],tags:["爱情","诗经"],notes:[["关关","鸟鸣声。"],["雎鸠","水鸟名，相传雌雄情意专一。"],["洲","水中的陆地。"],["窈窕","美好文静的样子。"],["好逑","好的配偶。逑，匹配。"],["寤寐","醒与睡，指日夜。"],["芼","挑选。"]],trans:"雎鸠关关地鸣叫，停在河中的小洲上。美丽善良的姑娘，是君子的好配偶。长短不齐的荇菜，左右捞取它。美丽善良的姑娘，我日夜思念着她。追求不到，日夜思念，思念绵绵不绝，翻来覆去睡不着。长短不齐的荇菜，左右采摘它。美丽善良的姑娘，我弹琴鼓瑟亲近她。长短不齐的荇菜，左右挑选它。美丽善良的姑娘，我敲钟击鼓让她快乐。",appreciation:"《关雎》为《诗经》首篇，写君子对淑女的思慕与追求。全诗以雎鸠起兴，以采荇菜为比，反复咏叹，「寤寐求之」「辗转反侧」写相思之苦，「琴瑟友之」「钟鼓乐之」写求得之后的欢愉。孔子评曰「《关雎》乐而不淫，哀而不伤」，其情感真挚而有节制，是中国爱情诗的源头。"},
+{id:"jianjia",title:"蒹葭",author:"佚名",dynasty:"先秦",genre:"诗",form:"诗经·秦风",lines:["蒹葭苍苍白露为霜","所谓伊人在水一方","溯洄从之道阻且长","溯游从之宛在水中央","蒹葭萋萋白露未晞","所谓伊人在水之湄","溯洄从之道阻且跻","溯游从之宛在水中坻","蒹葭采采白露未已","所谓伊人在水之涘","溯洄从之道阻且右","溯游从之宛在水中沚"],split:4,tags:["相思","朦胧"],notes:[["蒹葭","芦苇。"],["苍苍","茂盛的样子。"],["伊人","那人，指所思念的人。"],["溯洄","逆流而上。"],["溯游","顺流而下。"],["晞","干。"],["湄","水边。"],["跻","升高。"],["坻","水中的小洲。"],["涘","水边。"],["沚","水中的小块陆地。"]],trans:"芦苇茂密，白露凝成霜。我思念的那个人，在水的另一方。逆流去找她，道路险阻又漫长；顺流去找她，她仿佛就在水的中央。芦苇繁茂，白露还未干。那个人在水边。逆流而上，道路险阻又升高；顺流而下，她仿佛在水中小洲上。芦苇繁盛，白露还未尽。那个人在水边。逆流而上，道路险阻又迂曲；顺流而下，她仿佛在水中小洲上。",appreciation:"全诗三章反复，只易数字，意境却层层递进。苍苍、萋萋、采采写芦苇之盛，霜、晞、已写晨露之变，把时间的推移藏在景物里。「所谓伊人，在水一方」创造了一种可望而不可即的朦胧美，千载之下仍令人神往，是中国诗歌中「追寻」母题的原型。"},
+{id:"guancanghai",title:"观沧海",author:"曹操",dynasty:"汉",genre:"诗",form:"四言乐府",lines:["东临碣石以观沧海","水何澹澹山岛竦峙","树木丛生百草丰茂","秋风萧瑟洪波涌起","日月之行若出其中","星汉灿烂若出其里","幸甚至哉歌以咏志"],split:5,tags:["山水","壮志"],notes:[["碣石","山名，在今河北昌黎。"],["澹澹","水波荡漾的样子。"],["竦峙","高高耸立。"],["星汉","银河。"],["幸甚至哉","乐府诗的结尾套语，意为幸运极了。"]],trans:"向东登上碣石山，来观赏沧海。海水多么动荡，山岛高高耸立。树木郁郁葱葱，百草丰茂。秋风吹来，发出萧瑟的声响，巨大的波涛涌起。太阳和月亮的运行，好像从这海中升起；璀璨的银河，好像也出自这海中。幸运极了，用歌唱来抒发我的志向。",appreciation:"这是曹操北征乌桓凯旋途中登碣石山所作。前六句实写海景，由近及远，由动到静；「日月之行，若出其中；星汉灿烂，若出其里」四句以想象写大海吞吐日月星辰的气魄，将眼前之景与胸中抱负融为一体。全诗气象雄浑，是建安风骨的代表，也是中国现存最早的完整山水诗。"},
+{id:"yinjiu",title:"饮酒·其五",author:"陶渊明",dynasty:"晋",genre:"诗",form:"五言古诗",lines:["结庐在人境","而无车马喧","问君何能尔","心远地自偏","采菊东篱下","悠然见南山","山气日夕佳","飞鸟相与还","此中有真意","欲辨已忘言"],split:5,tags:["田园","隐逸"],notes:[["结庐","建造房屋。"],["人境","人聚居的地方。"],["车马喧","车马往来的喧闹声。"],["何能尔","为什么能这样。"],["山气","山间的气象。"],["日夕","傍晚。"],["真意","人生的真谛。"]],trans:"在人群聚居的地方建造屋舍，却没有车马往来的喧闹。问我为什么能做到这样？心境远离尘俗，住地自然就偏静了。在东篱下采摘菊花，不经意间望见了南山。山间傍晚的气象真好，飞鸟结伴归巢。这其中自有人生的真意，想要辨别说明，却已忘了该怎么说。",appreciation:"「结庐在人境，而无车马喧」起得平常，却理趣深长；「心远地自偏」一语道出心境决定环境。千古名句「采菊东篱下，悠然见南山」，「见」字写出物我两忘的境界，非有意而遇。末尾以「欲辨已忘言」收束，正是陶渊明「平淡自然」诗风的最好注解：所得者不在言，而在心。"},
+{id:"changgexing",title:"长歌行",author:"佚名",dynasty:"汉",genre:"诗",form:"乐府诗",lines:["青青园中葵","朝露待日晞","阳春布德泽","万物生光辉","常恐秋节至","焜黄华叶衰","百川东到海","何时复西归","少壮不努力","老大徒伤悲"],split:5,tags:["惜时","哲理"],notes:[["葵","冬葵，一种蔬菜。"],["晞","晒干。"],["阳春","温暖的春天。"],["布德泽","布施恩泽。"],["焜黄","枯黄。"],["老大","年老。"],["徒","白白地。"]],trans:"园中的葵菜青青，叶片上的晨露等着太阳晒干。温暖的春天布施恩泽，万物都焕发光辉。常常担心秋天一来，花叶枯黄凋零。江河滚滚向东流入大海，什么时候才能再向西流回？年轻时不努力，年老时就只能白白地悲伤了。",appreciation:"全诗由园中葵起兴，以朝露易晞、秋节将至、百川东流三组比喻，层层推出时光一去不返的紧迫感。末二句「少壮不努力，老大徒伤悲」直抒胸臆，成为千古惜时劝学的格言。汉乐府民歌多叙事，此篇则纯以说理，而情韵不减。"},
+{id:"jihaizashi",title:"己亥杂诗·其五",author:"龚自珍",dynasty:"清",genre:"诗",form:"七言绝句",lines:["浩荡离愁白日斜","吟鞭东指即天涯","落红不是无情物","化作春泥更护花"],tags:["离别","奉献"],notes:[["浩荡","广大无边。"],["吟鞭","诗人所持的马鞭。"],["东指","指离京东去。"],["落红","落花。"]],trans:"满怀浩荡的离愁，看着夕阳西斜；马鞭向东一指，就要奔赴天涯。落花并不是无情之物，它化作春泥，还会滋养新的花朵。",appreciation:"此诗作于龚自珍辞官离京南下之际。前两句写离愁，以「白日斜」衬情；后两句「落红不是无情物，化作春泥更护花」化衰败为新生，把离别之情升华为奉献之志，寓意深远。诗人虽已退出官场，仍愿以另一种方式报效社会，境界一高，全诗顿见光彩。"},
+{id:"changxiangsi",title:"长相思·山一程",author:"纳兰性德",dynasty:"清",genre:"词",form:"长相思",lines:["山一程","水一程","身向榆关那畔行","夜深千帐灯","风一更","雪一更","聒碎乡心梦不成","故园无此声"],split:4,tags:["羁旅","思乡"],notes:[["程","路程，一段路。"],["榆关","山海关。"],["那畔","那边。"],["聒","声音嘈杂，扰乱。"],["故园","故乡。"]],trans:"翻过一重山，涉过一程水，向着榆关那边行进，夜深了，到处是营帐中的灯火。风一更，雪一更，嘈杂的风雪声搅碎了思乡的心，连梦也做不成，故乡没有这样的声音啊。",appreciation:"上片写行军的跋涉与夜营的壮观，翻山涉水，「夜深千帐灯」一句写塞外夜景，气势宏阔。下片写风雪交加的夜晚，一个「聒」字把风雪声写成扰人的声音，梦归不得，思乡之苦倍显。结尾「故园无此声」以朴素一语收束，情深而语浅，王国维盛赞为「自然真切」。"},];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const LS_FAV = 'moyun:favs', LS_NOTE = 'moyun:notes';
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let favs = new Set(load(LS_FAV, []));
+let notes = load(LS_NOTE, {});
+const DYN_ORDER = ['先秦', '汉', '魏', '晋', '唐', '五代', '宋', '元', '清'];
+const state = { q: '', dyn: '全部', gen: '全部', author: '全部' };
+let dailyId = null, current = null, noteTimer = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function hl(text) {
+  const q = state.q.trim();
+  if (!q) return esc(text);
+  const t = String(text), low = t.toLowerCase(), ql = q.toLowerCase();
+  let out = '', i = 0;
+  while (i < t.length) {
+    const j = low.indexOf(ql, i);
+    if (j < 0) { out += esc(t.slice(i)); break; }
+    out += esc(t.slice(i, j)) + '<mark>' + esc(t.slice(j, j + q.length)) + '</mark>';
+    i = j + q.length;
+  }
+  return out;
+}
+
+/* ---------- filters ---------- */
+function buildFilters() {
+  const dyns = DYN_ORDER.filter(d => POEMS.some(p => p.dynasty === d));
+  $('#dyn-chips').innerHTML = ['全部', ...dyns].map(d =>
+    `<button class="chip${state.dyn === d ? ' on' : ''}" data-dyn="${d}">${d}</button>`).join('');
+  $('#gen-chips').innerHTML = ['全部', '诗', '词', '曲'].map(g =>
+    `<button class="chip${state.gen === g ? ' on' : ''}" data-gen="${g}">${g}</button>`).join('');
+  const authors = [...new Set(POEMS.map(p => p.author))].sort((a, b) => a.localeCompare(b, 'zh'));
+  $('#author').innerHTML = ['全部', ...authors].map(a =>
+    `<option value="${esc(a)}"${state.author === a ? ' selected' : ''}>${esc(a)}</option>`).join('');
+  $('#total').textContent = POEMS.length;
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return POEMS.filter(p => {
+    if (state.dyn !== '全部' && p.dynasty !== state.dyn) return false;
+    if (state.gen !== '全部' && p.genre !== state.gen) return false;
+    if (state.author !== '全部' && p.author !== state.author) return false;
+    if (q) {
+      const hay = [p.title, p.author, p.dynasty, p.form, p.tags.join(''), p.lines.join(''), p.trans, p.appreciation].join('').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function cardHTML(p) {
+  const on = favs.has(p.id);
+  const ex = p.lines.filter(Boolean).slice(0, 2).join('　');
+  return `<article class="card" data-id="${p.id}" tabindex="0" role="button" aria-label="阅读《${esc(p.title)}》">
+    <div class="c-head">
+      <span class="tag">${p.genre} · ${esc(p.form)}</span>
+      <button class="heart${on ? ' on' : ''}" data-fav="${p.id}" aria-label="收藏" aria-pressed="${on}">${on ? '♥' : '♡'}</button>
+    </div>
+    <h3 class="c-title">${hl(p.title)}</h3>
+    <p class="c-meta">${p.dynasty} · ${hl(p.author)}</p>
+    <p class="c-ex">${hl(ex)}</p>
+    <p class="c-foot">${p.tags.map(t => '#' + esc(t)).join(' ')}</p>
+  </article>`;
+}
+
+function renderList() {
+  const list = filtered();
+  $('#grid').innerHTML = list.map(cardHTML).join('');
+  $('#count').textContent = list.length;
+  $('#empty').hidden = list.length > 0;
+  $('#grid').hidden = list.length === 0;
+}
+
+function renderFavs() {
+  const list = POEMS.filter(p => favs.has(p.id));
+  $('#fav-grid').innerHTML = list.map(cardHTML).join('');
+  $('#fav-total').textContent = list.length;
+  $('#fav-empty').hidden = list.length > 0;
+  $('#fav-grid').hidden = list.length === 0;
+  $('#fav-count').textContent = favs.size;
+  syncHearts();
+}
+
+function syncHearts() {
+  $$('.heart[data-fav]').forEach(b => {
+    const on = favs.has(b.dataset.fav);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '♥' : '♡';
+  });
+}
+
+/* ---------- daily ---------- */
+function dayIndex() {
+  const d = new Date();
+  return (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % POEMS.length;
+}
+
+function syncDailyFav() {
+  const b = $('#d-fav');
+  const on = !!dailyId && favs.has(dailyId);
+  b.textContent = on ? '已收藏 ♥' : '收藏 ♡';
+  b.classList.toggle('fav-on', on);
+}
+
+function fitDailyPoem(el) {
+  const mh = parseFloat(getComputedStyle(el).maxHeight);
+  const maxW = el.parentNode.clientWidth;
+  const maxH = isNaN(mh) ? 330 : mh;
+  let fs = parseFloat(getComputedStyle(el).fontSize) || 19;
+  let guard = 46;
+  while (guard-- > 0 && fs > 10 && (el.scrollWidth > maxW || el.scrollHeight > maxH)) {
+    fs -= 0.5;
+    el.style.fontSize = fs + 'px';
+  }
+}
+
+function renderDaily(id) {
+  const p = POEMS.find(x => x.id === id) || POEMS[dayIndex()];
+  dailyId = p.id;
+  const d = new Date();
+  $('#d-date').textContent = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 · 星期${'日一二三四五六'[d.getDay()]}`;
+  $('#d-title').textContent = p.title;
+  $('#d-meta').textContent = `${p.dynasty} · ${p.author} · ${p.genre === '诗' ? p.form : p.genre}`;
+  $('#d-ex').textContent = p.lines.filter(Boolean).slice(0, 3).join('　');
+  let lines = p.lines.filter(Boolean);
+  const vw = window.innerWidth;
+  const maxCols = vw < 520 ? 8 : (vw < 760 ? 9 : 12);
+  if (lines.length > maxCols) lines = lines.slice(0, maxCols - 1).concat('……');
+  const maxLen = Math.max(...lines.map(l => l.length));
+  const el = $('#d-poem');
+  const avail = el.parentNode.clientWidth || 520;
+  const guess = Math.floor(avail / ((lines.length + 1) * 1.18));
+  el.style.fontSize = Math.max(12, Math.min(21, guess)) + 'px';
+  let html = '';
+  lines.forEach((l, i) => {
+    if (p.split && i === p.split) html += '<div class="vline vgap"></div>';
+    html += `<div class="vline">${esc(l)}</div>`;
+  });
+  html += `<div class="vauthor">${esc(p.author)}</div>`;
+  el.innerHTML = html;
+  fitDailyPoem(el);
+  syncDailyFav();
+  const card = $('#daily');
+  card.classList.remove('swap');
+  void card.offsetWidth;
+  card.classList.add('swap');
+}
+
+function shuffleDaily() {
+  if (POEMS.length < 2) return;
+  let i = Math.floor(Math.random() * POEMS.length);
+  if (POEMS[i].id === dailyId) i = (i + 1) % POEMS.length;
+  renderDaily(POEMS[i].id);
+}
+
+/* ---------- detail ---------- */
+function openDetail(id) {
+  const p = POEMS.find(x => x.id === id);
+  if (!p) return;
+  current = p;
+  $('#s-genre').textContent = `${p.genre} · ${p.form}`;
+  $('#s-title').textContent = p.title;
+  $('#s-meta').textContent = `${p.dynasty} · ${p.author}${p.tags.length ? '　·　' + p.tags.join(' / ') : ''}`;
+  $('#s-pre').textContent = p.pre || '';
+  $('#s-pre').hidden = !p.pre;
+  let body = '';
+  p.lines.forEach((l, i) => {
+    if (p.split && i === p.split) body += '<div class="stanza-gap"></div>';
+    body += `<p class="pline">${esc(l)}</p>`;
+  });
+  $('#s-body').innerHTML = body;
+  $('#s-notes').innerHTML = p.notes.map(([w, m]) =>
+    `<li><span class="nw">${esc(w)}</span><span class="nm">${esc(m)}</span></li>`).join('');
+  $('#s-trans').textContent = p.trans;
+  $('#s-appr').textContent = p.appreciation;
+  $('#s-note').value = notes[p.id] || '';
+  $('#s-saved').classList.remove('show');
+  syncSheetFav();
+  const ov = $('#overlay');
+  ov.hidden = false;
+  $('.sheet').scrollTop = 0;
+  syncLock();
+  setTimeout(() => $('#s-close').focus(), 30);
+}
+
+function syncSheetFav() {
+  const b = $('#s-fav');
+  if (!current) return;
+  const on = favs.has(current.id);
+  b.textContent = on ? '已收藏 ♥' : '收藏 ♡';
+  b.classList.toggle('fav-on', on);
+}
+
+function closeOverlay(el) {
+  el.hidden = true;
+  syncLock();
+}
+
+function syncLock() {
+  const any = !$('#overlay').hidden || !$('#poster-overlay').hidden;
+  document.body.classList.toggle('lock', any);
+}
+
+function toggleFav(id) {
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  save(LS_FAV, [...favs]);
+  syncHearts();
+  syncDailyFav();
+  syncSheetFav();
+  renderFavs();
+}
+
+/* ---------- poster ---------- */
+const POSTER_THEMES = {
+  ink:       { paper: '#f5efe6', ink: '#26231d', muted: '#7c7364', wash: ['rgba(122,112,94,.16)', 'rgba(70,62,50,.05)'], top: 'clouds', bottom: 'water', back: 'ridge' },
+  moon:      { paper: '#eef1f4', ink: '#20262e', muted: '#6b7480', wash: ['rgba(118,144,176,.30)', 'rgba(70,90,116,.07)'], top: 'moon', bottom: 'water', back: 'ridge' },
+  mountain:  { paper: '#eff2e9', ink: '#1e2822', muted: '#6b7568', wash: ['rgba(108,134,106,.28)', 'rgba(64,84,66,.06)'], top: 'clouds', bottom: 'mist', back: 'ridge' },
+  water:     { paper: '#eef2f0', ink: '#1f2a28', muted: '#6c7a74', wash: ['rgba(104,140,138,.30)', 'rgba(60,84,84,.06)'], top: 'geese', bottom: 'reeds', back: 'waves' },
+  sea:       { paper: '#e9eef0', ink: '#1c2428', muted: '#657375', wash: ['rgba(88,120,132,.34)', 'rgba(50,70,80,.09)'], top: 'moon', bottom: 'waves', back: 'waves' },
+  frontier:  { paper: '#f5edda', ink: '#3a2f21', muted: '#857557', wash: ['rgba(190,150,88,.32)', 'rgba(120,90,48,.09)'], top: 'geese', bottom: 'dunes', back: 'dunes' },
+  farewell:  { paper: '#f1efe9', ink: '#2c3034', muted: '#77807f', wash: ['rgba(122,134,132,.26)', 'rgba(70,80,82,.07)'], top: 'willow', bottom: 'water', back: 'rain' },
+  spring:    { paper: '#f8f1e9', ink: '#3a2c2c', muted: '#8a7671', wash: ['rgba(206,150,150,.26)', 'rgba(140,96,96,.06)'], top: 'peach', bottom: 'petals', back: 'ridge' },
+  plum:      { paper: '#f6f3ec', ink: '#24272a', muted: '#77786f', wash: ['rgba(130,140,130,.18)', 'rgba(70,78,70,.05)'], top: 'plum', bottom: 'snow', back: 'ridge' },
+  autumn:    { paper: '#f4ecdf', ink: '#32281e', muted: '#847357', wash: ['rgba(184,146,92,.28)', 'rgba(110,80,44,.07)'], top: 'maple', bottom: 'water', back: 'ridge' },
+  heroic:    { paper: '#f0ebe0', ink: '#1f1d1a', muted: '#7a7163', wash: ['rgba(96,88,78,.30)', 'rgba(150,120,70,.12)'], top: 'clouds', bottom: 'waves', back: 'cliff' },
+  warm:      { paper: '#f6f1e2', ink: '#2c281f', muted: '#847a63', wash: ['rgba(178,164,110,.24)', 'rgba(110,100,60,.06)'], top: 'clouds', bottom: 'mist', back: 'hill' }
+};
+
+const POSTER_MAP = {
+  jingyesi: 'moon', fengqiaoyebo: 'moon', shuidiaogetou: 'moon', jiangchengzi: 'moon', changxiangsi: 'moon',
+  wanglushanpubu: 'mountain', wangyue: 'mountain', shanjuqiuming: 'mountain', dengguanquelou: 'mountain',
+  zaofabaidicheng: 'mountain', luzhai: 'mountain', dingfengbo: 'mountain', xijiangyue: 'mountain',
+  tianjingsha_chun: 'spring', yinjiu: 'mountain',
+  guanju: 'water', jianjia: 'water',
+  liangzhouci_wangzhihuan: 'frontier', chusai: 'frontier', manjianghong: 'frontier', pozhenzi: 'frontier', sumuzhe: 'frontier',
+  guancanghai: 'sea',
+  yulinling: 'farewell', songyuaner: 'farewell', huanghelousong: 'farewell', yeyujibei: 'farewell',
+  qingming: 'farewell', sikuaiyu: 'farewell', yijianmei: 'farewell', shengshengman: 'farewell',
+  chunxiao: 'spring', rumengling: 'spring', qingyuan: 'spring', queqiaoxian: 'spring',
+  busuanzi_yongmei: 'plum', xiangsi: 'plum', jihaizashi: 'plum',
+  denggao: 'autumn', jinse: 'autumn', tianjingsha_qiusi: 'autumn', chunwang: 'autumn', changgexing: 'autumn',
+  youzhiyin: 'warm',
+  niannujiaochibi: 'heroic', shanpoyang_tongguan: 'heroic'
+};
+
+function posterTheme(p) {
+  const key = POSTER_MAP[p.id] || 'ink';
+  return Object.assign({ key: key }, POSTER_THEMES[key] || POSTER_THEMES.ink);
+}
+
+/* ---------- ink primitives ---------- */
+function pRidge(c, x0, x1, baseY, amp, color, alpha, phase) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color; c.beginPath();
+  c.moveTo(x0, baseY + amp * 2.6);
+  const n = 10;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const x = x0 + (x1 - x0) * t;
+    const peak = Math.sin(t * 3.4 + phase) * .5 + Math.sin(t * 7.8 + phase * 1.7) * .3 + Math.sin(t * 14.5 + phase) * .12;
+    c.lineTo(x, baseY - amp * (.72 + peak * .5));
+  }
+  c.lineTo(x1, baseY + amp * 2.6); c.closePath(); c.fill(); c.restore();
+}
+
+function pHill(c, x0, x1, baseY, h, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color; c.beginPath();
+  c.moveTo(x0, baseY);
+  c.bezierCurveTo(x0 + (x1 - x0) * .28, baseY - h, x0 + (x1 - x0) * .6, baseY - h * .82, x1, baseY);
+  c.closePath(); c.fill(); c.restore();
+}
+
+function pMoon(c, x, y, r) {
+  c.save();
+  let g = c.createRadialGradient(x, y, r * .5, x, y, r * 4.8);
+  g.addColorStop(0, 'rgba(255,251,234,.55)');
+  g.addColorStop(.45, 'rgba(255,250,230,.15)');
+  g.addColorStop(1, 'rgba(255,250,230,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 4.8, 0, Math.PI * 2); c.fill();
+  g = c.createRadialGradient(x - r * .34, y - r * .34, r * .08, x, y, r);
+  g.addColorStop(0, '#fffef9');
+  g.addColorStop(.72, '#fdf8e8');
+  g.addColorStop(1, 'rgba(250,244,226,.62)');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+function pClouds(c, x, y, w, color, alpha) {
+  c.save();
+  const soft = [[.2, 0, .3, .10], [.5, -6, .36, .12], [.78, 4, .26, .08]];
+  soft.forEach(function (p) {
+    const rg = c.createRadialGradient(x + w * p[0], y + p[1], 2, x + w * p[0], y + p[1], w * p[2]);
+    rg.addColorStop(0, 'rgba(255,255,255,.55)');
+    rg.addColorStop(.7, 'rgba(255,255,255,.16)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = rg;
+    c.beginPath();
+    c.ellipse(x + w * p[0], y + p[1], w * p[2], w * p[3] * 1.9, 0, 0, Math.PI * 2);
+    c.fill();
+  });
+  c.globalAlpha = alpha * .75;
+  c.strokeStyle = color;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(x + w * .04, y + w * .05);
+  c.bezierCurveTo(x + w * .2, y - w * .04, x + w * .36, y + w * .08, x + w * .54, y + w * .03);
+  c.stroke();
+  c.beginPath();
+  c.moveTo(x + w * .12, y + w * .09);
+  c.bezierCurveTo(x + w * .24, y + w * .03, x + w * .3, y + w * .12, x + w * .42, y + w * .09);
+  c.stroke();
+  c.restore();
+}
+
+function pWater(c, x0, x1, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    const yy = y + i * 13;
+    c.globalAlpha = alpha * (.85 - i * .09);
+    c.lineWidth = 2.2 - i * .18;
+    c.beginPath();
+    for (let x = x0; x <= x1; x += 16) {
+      const py = yy + Math.sin((x - x0) / 42 + i * .9) * 2.4;
+      if (x === x0) c.moveTo(x, py); else c.lineTo(x, py);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pWaves(c, x0, x1, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    c.globalAlpha = alpha * (.8 - i * .12);
+    c.lineWidth = 3.4 - i * .5;
+    c.beginPath();
+    for (let x = x0; x <= x1; x += 14) {
+      const py = y + i * 16 + Math.sin((x - x0) / 30 + i) * 5.5;
+      if (x === x0) c.moveTo(x, py); else c.lineTo(x, py);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pWillow(c, x, y, h, color, alpha) {
+  c.save(); c.strokeStyle = color; c.fillStyle = color; c.lineCap = 'round';
+  c.globalAlpha = alpha * .85;
+  c.lineWidth = 6;
+  c.beginPath();
+  c.moveTo(x - 20, y + h * .12);
+  c.bezierCurveTo(x + 18, y + h * .02, x + 36, y - h * .12, x + 92, y - h * .18);
+  c.stroke();
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(x + 58, y - h * .12);
+  c.quadraticCurveTo(x + 108, y - h * .06, x + 148, y - h * .1);
+  c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const bx = x + 4 + i * 15;
+    const by = y - h * .15 + Math.abs(Math.sin(i * .7)) * 7;
+    const len = h * (.48 + ((i * 17) % 40) / 100);
+    const sway = (i % 2 ? 1 : -1) * (5 + (i % 3) * 8);
+    c.globalAlpha = alpha * (.55 + (i % 4) * .1);
+    c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(bx, by);
+    c.bezierCurveTo(bx + sway * .3, by + len * .35, bx + sway * .8, by + len * .7, bx + sway * 1.15, by + len);
+    c.stroke();
+    for (let k = 0; k < 7; k++) {
+      const t = (k + 1) / 8;
+      const lx = bx + sway * t * 1.05;
+      const ly = by + len * t;
+      c.save();
+      c.translate(lx, ly);
+      c.rotate((k % 2 ? .55 : -.55) + sway * .004);
+      c.globalAlpha = alpha * .5;
+      c.beginPath(); c.ellipse(0, 6, 2.1, 6.4, 0, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+  }
+  c.restore();
+}
+
+function pPlum(c, x, y, color, flower, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineCap = 'round';
+  c.lineWidth = 9;
+  c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 40, y - 26, x + 54, y - 78, x + 128, y - 96); c.stroke();
+  c.lineWidth = 5;
+  c.beginPath(); c.moveTo(x + 52, y - 62); c.quadraticCurveTo(x + 96, y - 96, x + 122, y - 148); c.stroke();
+  c.beginPath(); c.moveTo(x + 96, y - 88); c.quadraticCurveTo(x + 132, y - 104, x + 150, y - 142); c.stroke();
+  const spots = [[x + 128, y - 96], [x + 122, y - 148], [x + 150, y - 142], [x + 84, y - 108], [x + 40, y - 40]];
+  spots.forEach(function (s, i) {
+    const r = 7.5 - i * .5;
+    c.globalAlpha = alpha * 1.15;
+    c.fillStyle = flower;
+    for (let k = 0; k < 5; k++) {
+      const a = Math.PI * 2 * k / 5 + i;
+      c.beginPath(); c.arc(s[0] + Math.cos(a) * r, s[1] + Math.sin(a) * r, r * .72, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = 'rgba(255,248,236,.9)';
+    c.beginPath(); c.arc(s[0], s[1], r * .3, 0, Math.PI * 2); c.fill();
+  });
+  c.restore();
+}
+
+function pPeach(c, x, y, color, flower, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineCap = 'round';
+  c.lineWidth = 6;
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 40, y - 60, x + 120, y - 74); c.stroke();
+  c.lineWidth = 3.5;
+  c.beginPath(); c.moveTo(x + 60, y - 52); c.quadraticCurveTo(x + 76, y - 96, x + 104, y - 116); c.stroke();
+  for (let i = 0; i < 8; i++) {
+    const px = x + 26 + i * 15 + (i % 3) * 6;
+    const py = y - 46 - (i % 4) * 18;
+    c.globalAlpha = alpha * 1.1;
+    c.fillStyle = flower;
+    c.beginPath(); c.arc(px, py, 6.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,250,240,.85)';
+    c.beginPath(); c.arc(px, py, 2.4, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
+function pMaple(c, x, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.globalAlpha = alpha;
+  c.lineWidth = 5;
+  c.beginPath(); c.moveTo(x, y + 46); c.quadraticCurveTo(x + 32, y - 40, x + 92, y - 54); c.stroke();
+  c.lineWidth = 3;
+  c.beginPath(); c.moveTo(x + 44, y - 22); c.quadraticCurveTo(x + 66, y - 60, x + 74, y - 96); c.stroke();
+  const leaves = [[x + 92, y - 54, 1.25], [x + 74, y - 100, 1], [x + 120, y - 78, .9], [x + 38, y - 2, .78]];
+  leaves.forEach(function (l, i) {
+    c.save(); c.translate(l[0], l[1]); c.rotate(-.6 + i * .5);
+    const s = 26 * l[2];
+    c.globalAlpha = alpha * (i === 3 ? .55 : .9);
+    c.fillStyle = i === 3 ? 'rgba(150,96,62,.55)' : 'rgba(148,90,56,.88)';
+    c.beginPath();
+    const P = [[0, -1], [.26, -.46], [.6, -.58], [.44, -.22], [.88, -.14], [.48, .06], [.6, .46], [.16, .32], [0, .62], [-.16, .32], [-.6, .46], [-.48, .06], [-.88, -.14], [-.44, -.22], [-.6, -.58], [-.26, -.46]];
+    P.forEach(function (p, k) {
+      const px = p[0] * s, py = p[1] * s;
+      if (k) c.lineTo(px, py); else c.moveTo(px, py);
+    });
+    c.closePath(); c.fill();
+    c.restore();
+  });
+  c.restore();
+}
+
+function pGeese(c, x, y, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineWidth = 3.2; c.lineCap = 'round';
+  const pos = [[0, 0], [70, -26], [140, -46], [206, -20], [272, -52], [330, -14]];
+  pos.forEach(function (q, i) {
+    const s = 24 - i * 2.2;
+    const gx = x + q[0], gy = y + q[1];
+    c.lineWidth = 3.4 - i * .3;
+    c.beginPath(); c.moveTo(gx - s, gy + s * .34); c.quadraticCurveTo(gx - s * .42, gy - s * .38, gx, gy); c.stroke();
+    c.beginPath(); c.moveTo(gx + s, gy + s * .34); c.quadraticCurveTo(gx + s * .42, gy - s * .38, gx, gy); c.stroke();
+  });
+  c.restore();
+}
+
+function pReeds(c, x0, x1, y, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = color; c.lineCap = 'round';
+  const n = 14;
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (x1 - x0) * i / (n - 1);
+    const h = 90 + ((i * 37) % 70);
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + (i % 2 ? 14 : -12), y - h * .6, x + (i % 2 ? 20 : -18), y - h);
+    c.stroke();
+    c.lineWidth = 1.6;
+    for (let k = 1; k < 4; k++) {
+      const t = k / 4;
+      c.beginPath();
+      c.moveTo(x + (i % 2 ? 4 : -3) * t, y - h * t);
+      c.lineTo(x + (i % 2 ? 22 : -20) * t, y - h * t - 12);
+      c.stroke();
+    }
+    c.beginPath(); c.ellipse(x + (i % 2 ? 20 : -18), y - h - 3, 4, 9, i % 2 ? .3 : -.3, 0, Math.PI * 2);
+    c.fillStyle = color; c.fill();
+  }
+  c.restore();
+}
+
+function pDunes(c, x0, x1, y, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    c.globalAlpha = alpha * (.8 - i * .13);
+    c.lineWidth = 3.4 - i * .55;
+    c.beginPath();
+    for (let x = x0; x <= x1; x += 14) {
+      const py = y + i * 30 + Math.sin((x - x0) / 165 + i * 1.7) * (18 + i * 3);
+      if (x === x0) c.moveTo(x, py); else c.lineTo(x, py);
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pMist(c, x0, x1, y, color, alpha) {
+  c.save();
+  const g = c.createLinearGradient(0, y - 110, 0, y + 130);
+  g.addColorStop(0, 'rgba(255,255,255,0)');
+  g.addColorStop(.45, 'rgba(255,255,255,.55)');
+  g.addColorStop(.7, 'rgba(255,255,255,.25)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g;
+  c.fillRect(x0, y - 110, x1 - x0, 240);
+  c.restore();
+}
+
+function pSnow(c, x0, x1, y0, y1, color, alpha) {
+  c.save();
+  for (let i = 0; i < 110; i++) {
+    const x = x0 + ((i * 137) % (x1 - x0));
+    const y = y0 + ((i * 89) % (y1 - y0));
+    c.globalAlpha = alpha * (.3 + (i % 6) * .1);
+    c.fillStyle = 'rgba(255,255,255,.92)';
+    c.beginPath(); c.arc(x, y, 1.8 + (i % 3) * 1.1, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = alpha * .09;
+    c.fillStyle = color;
+    c.beginPath(); c.arc(x, y, 2.4 + (i % 3), 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
+function pPetals(c, x0, x1, y0, y1, color, alpha) {
+  c.save(); c.fillStyle = color;
+  for (let i = 0; i < 26; i++) {
+    const x = x0 + ((i * 211) % (x1 - x0));
+    const y = y0 + ((i * 97) % (y1 - y0));
+    c.globalAlpha = alpha * (.35 + (i % 4) * .12);
+    c.save(); c.translate(x, y); c.rotate((i % 7) * .5);
+    c.beginPath(); c.ellipse(0, 0, 4.6, 2.6, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  c.restore();
+}
+
+function pGrass(c, x0, x1, y, color, alpha) {
+  c.save();
+  c.globalAlpha = alpha * .45;
+  c.fillStyle = color;
+  c.beginPath();
+  c.moveTo(x0, y + 120);
+  c.bezierCurveTo(x0 + (x1 - x0) * .28, y + 26, x0 + (x1 - x0) * .56, y + 52, x1, y - 4);
+  c.lineTo(x1, y + 140); c.lineTo(x0, y + 140);
+  c.closePath(); c.fill();
+  const tufts = [.16, .36, .55, .72, .88];
+  tufts.forEach(function (t, ti) {
+    const bx = x0 + (x1 - x0) * t;
+    const by = y + 18 + (ti % 2) * 10;
+    for (let k = 0; k < 7; k++) {
+      const a = -Math.PI / 2 + (k - 3) * .17;
+      const len = 24 + ((k * 13 + ti * 7) % 26);
+      c.globalAlpha = alpha * (.3 + (k % 3) * .12);
+      c.lineWidth = 2.4 - (k % 2) * .7;
+      c.strokeStyle = color; c.lineCap = 'round';
+      const sx = bx + (k - 3) * 4;
+      c.beginPath(); c.moveTo(sx, by);
+      c.quadraticCurveTo(sx + Math.cos(a) * len * .5 + (k - 3) * 2, by + Math.sin(a) * len * .6, sx + Math.cos(a) * len + (k - 3) * 3, by + Math.sin(a) * len);
+      c.stroke();
+    }
+  });
+  c.restore();
+}
+
+function pCliff(c, x, y, h, color, alpha) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color;
+  c.beginPath();
+  c.moveTo(x, y);
+  c.lineTo(x + 40, y - h * .22); c.lineTo(x + 52, y - h * .5);
+  c.lineTo(x + 84, y - h * .58); c.lineTo(x + 96, y - h * .86);
+  c.lineTo(x + 132, y - h); c.lineTo(x + 150, y);
+  c.closePath(); c.fill();
+  c.strokeStyle = color; c.globalAlpha = alpha * 1.5; c.lineWidth = 2;
+  for (let i = 0; i < 5; i++) {
+    c.beginPath();
+    c.moveTo(x + 22 + i * 18, y - h * .06);
+    c.quadraticCurveTo(x + 30 + i * 18, y - h * .42, x + 26 + i * 18, y - h * .74);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function pRain(c, x0, x1, y0, y1, color, alpha) {
+  c.save(); c.strokeStyle = color; c.lineWidth = 1.6; c.globalAlpha = alpha;
+  for (let i = 0; i < 34; i++) {
+    const x = x0 + ((i * 173) % (x1 - x0));
+    const y = y0 + ((i * 121) % (y1 - y0));
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x - 7, y + 26); c.stroke();
+  }
+  c.restore();
+}
+
+function drawPosterMotif(c, th, layer) {
+  const W = 1080, H = 1440, ink = th.ink, muted = th.muted;
+  if (layer === 'back') {
+    if (th.back === 'ridge') {
+      pRidge(c, 60, 1020, 1130, 150, ink, .085, 1.2);
+      pRidge(c, 60, 1020, 1180, 96, ink, .07, 3.4);
+    } else if (th.back === 'hill') {
+      pHill(c, 40, 1040, 1140, 120, ink, .07);
+    } else if (th.back === 'waves') {
+      pWaves(c, 80, 1000, 1120, ink, .09);
+      pWaves(c, 80, 1000, 1176, ink, .07);
+    } else if (th.back === 'dunes') {
+      pDunes(c, 40, 1040, 1120, ink, .09);
+    } else if (th.back === 'cliff') {
+      pCliff(c, 760, 1130, 300, ink, .07);
+      pCliff(c, 60, 1150, 220, ink, .06);
+    } else if (th.back === 'rain') {
+      pRain(c, 40, 1040, 820, 1240, ink, .17);
+    }
+  } else if (layer === 'top') {
+    if (th.top === 'moon') pMoon(c, 196, 268, 92);
+    else if (th.top === 'clouds') pClouds(c, 96, 226, 300, ink, .30);
+    else if (th.top === 'geese') pGeese(c, 120, 250, ink, .34);
+    else if (th.top === 'willow') pWillow(c, 92, 176, 190, ink, .30);
+    else if (th.top === 'plum') pPlum(c, 92, 400, ink, '#a63f32', .42);
+    else if (th.top === 'peach') pPeach(c, 88, 402, ink, 'rgba(196,116,116,.85)', .40);
+    else if (th.top === 'maple') pMaple(c, 96, 396, ink, .38);
+  } else {
+    if (th.bottom === 'water') pWater(c, 96, 984, 1316, ink, .26);
+    else if (th.bottom === 'waves') pWaves(c, 96, 984, 1314, ink, .30);
+    else if (th.bottom === 'grass') pGrass(c, 96, 984, 1344, ink, .30);
+    else if (th.bottom === 'mist') pMist(c, 60, 1020, 1300, ink, .5);
+    else if (th.bottom === 'reeds') pReeds(c, 96, 984, 1352, ink, .32);
+    else if (th.bottom === 'dunes') pDunes(c, 96, 984, 1300, ink, .30);
+    else if (th.bottom === 'snow') pSnow(c, 96, 984, 1080, 1350, ink, .55);
+    else if (th.bottom === 'petals') pPetals(c, 96, 984, 1000, 1340, 'rgba(190,110,110,.9)', .55);
+  }
+}
+
+function makePoster(p) {
+  const W = 1080, H = 1440;
+  const th = posterTheme(p);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  const KAI = '"Kaiti SC","STKaiti","KaiTi",serif';
+  const INK = th.ink, MUTED = th.muted;
+
+  c.fillStyle = th.paper;
+  c.fillRect(0, 0, W, H);
+
+  let g = c.createRadialGradient(W * .18, H * .08, 40, W * .18, H * .08, W * 1.05);
+  g.addColorStop(0, 'rgba(255,255,255,.92)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  g = c.createRadialGradient(W * .88, H * .94, 60, W * .88, H * .94, W * .82);
+  g.addColorStop(0, th.wash[0]);
+  g.addColorStop(1, th.wash[1]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(255,255,255,.30)');
+  g.addColorStop(.55, 'rgba(255,255,255,0)');
+  g.addColorStop(1, th.wash[1]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  drawPosterMotif(c, th, 'back');
+
+  for (let i = 0; i < 2200; i++) {
+    c.fillStyle = 'rgba(92,74,44,' + (Math.random() * .05).toFixed(3) + ')';
+    c.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
+  }
+
+  c.strokeStyle = 'rgba(58,48,34,.48)'; c.lineWidth = 2;
+  c.strokeRect(52, 52, W - 104, H - 104);
+  c.strokeStyle = 'rgba(58,48,34,.18)'; c.lineWidth = 1;
+  c.strokeRect(72, 72, W - 144, H - 144);
+
+  drawPosterMotif(c, th, 'top');
+  drawPosterMotif(c, th, 'bottom');
+
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+
+  const tx = W - 158;
+  let ty = 186;
+  c.fillStyle = INK;
+  c.font = '46px ' + KAI;
+  [...p.title].forEach((ch, i) => c.fillText(ch, tx, ty + i * 58));
+
+  ty = ty + p.title.length * 58 + 44;
+  c.fillStyle = MUTED;
+  c.font = '26px ' + KAI;
+  [...(p.dynasty + ' · ' + p.author)].forEach((ch, i) => c.fillText(ch, tx, ty + i * 36));
+
+  const lines = p.lines.filter(Boolean);
+  const n = lines.length;
+  const areaL = 126, areaR = W - 250;
+  const extraGap = p.split ? 0.6 : 0;
+  let gap = Math.min(74, (areaR - areaL) / (n + extraGap));
+  const maxLen = Math.max(...lines.map(l => l.length));
+  const big = n <= 4 ? 74 : (n <= 6 ? 64 : (n <= 9 ? 56 : 46));
+  const charH = Math.min(gap * .8, (H - 470) / maxLen, big);
+  const step = charH * 1.38;
+  gap = Math.max(gap, charH * 1.22);
+  const blockW = (n - 1 + extraGap) * gap;
+  const startX = (areaL + areaR) / 2 + blockW / 2;
+  const blockH = maxLen * step;
+  const topY = Math.max(206, (H - blockH) / 2 - 34);
+
+  c.fillStyle = INK;
+  c.font = charH + 'px ' + KAI;
+  lines.forEach((line, i) => {
+    const shift = (p.split && i >= p.split) ? gap * extraGap : 0;
+    const x = startX - i * gap - shift;
+    [...line].forEach((ch, k) => c.fillText(ch, x, topY + k * step));
+  });
+
+  const sx = 152, sy = H - 176, s = 104;
+  c.save();
+  c.translate(sx, sy);
+  c.rotate(-0.04);
+  c.fillStyle = '#a63f32';
+  c.fillRect(-s / 2, -s / 2, s, s);
+  c.strokeStyle = 'rgba(255,255,255,.42)';
+  c.lineWidth = 2;
+  c.strokeRect(-s / 2 + 7, -s / 2 + 7, s - 14, s - 14);
+  c.fillStyle = '#fdf7ea';
+  c.font = '38px ' + KAI;
+  c.fillText('墨', 0, -24);
+  c.fillText('韵', 0, 26);
+  c.restore();
+
+  c.fillStyle = 'rgba(90,78,56,.55)';
+  c.font = '22px ' + KAI;
+  c.fillText('墨 韵 诗 笺 · 一 日 一 读', W / 2, H - 172);
+
+  return cv.toDataURL('image/png');
+}
+
+
+function openPoster() {
+  if (!current) return;
+  const url = makePoster(current);
+  const img = $('#p-img');
+  img.src = url;
+  const a = $('#p-dl');
+  a.href = url;
+  a.download = (current.title || '诗笺') + '.png';
+  $('#poster-overlay').hidden = false;
+  syncLock();
+}
+
+/* ---------- events ---------- */
+function setView(v) {
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
+  $('#view-library').hidden = v !== 'library';
+  $('#view-favorites').hidden = v !== 'favorites';
+  if (v === 'favorites') renderFavs();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$$('[data-nav]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  setView(b.dataset.nav);
+}));
+
+$('#q').addEventListener('input', e => {
+  state.q = e.target.value;
+  if ($('#view-library').hidden) setView('library');
+  renderList();
+});
+
+$('#dyn-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-dyn]');
+  if (!b) return;
+  state.dyn = b.dataset.dyn;
+  $$('#dyn-chips .chip').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+$('#gen-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-gen]');
+  if (!b) return;
+  state.gen = b.dataset.gen;
+  $$('#gen-chips .chip').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+$('#author').addEventListener('change', e => {
+  state.author = e.target.value;
+  renderList();
+});
+$('#clear-filters').addEventListener('click', () => {
+  state.q = ''; state.dyn = '全部'; state.gen = '全部'; state.author = '全部';
+  $('#q').value = '';
+  buildFilters();
+  renderList();
+});
+
+function onGridClick(e) {
+  const fav = e.target.closest('[data-fav]');
+  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const card = e.target.closest('[data-id]');
+  if (card) openDetail(card.dataset.id);
+}
+$('#grid').addEventListener('click', onGridClick);
+$('#fav-grid').addEventListener('click', onGridClick);
+$('#grid').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('[data-id]');
+  if (card) { e.preventDefault(); openDetail(card.dataset.id); }
+});
+
+$('#d-read').addEventListener('click', () => dailyId && openDetail(dailyId));
+$('#d-title').addEventListener('click', () => dailyId && openDetail(dailyId));
+$('#d-fav').addEventListener('click', () => dailyId && toggleFav(dailyId));
+$('#d-shuffle').addEventListener('click', shuffleDaily);
+
+$('#s-close').addEventListener('click', () => closeOverlay($('#overlay')));
+$('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeOverlay($('#overlay')); });
+$('#s-fav').addEventListener('click', () => current && toggleFav(current.id));
+$('#s-poster').addEventListener('click', openPoster);
+$('#p-close').addEventListener('click', () => closeOverlay($('#poster-overlay')));
+$('#p-back').addEventListener('click', () => closeOverlay($('#poster-overlay')));
+$('#poster-overlay').addEventListener('click', e => { if (e.target === $('#poster-overlay')) closeOverlay($('#poster-overlay')); });
+
+$('#s-note').addEventListener('input', e => {
+  if (!current) return;
+  notes[current.id] = e.target.value;
+  $('#s-saved').classList.remove('show');
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    save(LS_NOTE, notes);
+    $('#s-saved').classList.add('show');
+  }, 500);
+});
+
+$('[data-goto="library"]').addEventListener('click', () => setView('library'));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!$('#poster-overlay').hidden) closeOverlay($('#poster-overlay'));
+    else if (!$('#overlay').hidden) closeOverlay($('#overlay'));
+  }
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    $('#q').focus();
+  }
+});
+
+/* ---------- init ---------- */
+buildFilters();
+renderList();
+renderFavs();
+renderDaily(POEMS[dayIndex()].id);
+
+let rzTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(rzTimer);
+  rzTimer = setTimeout(() => dailyId && renderDaily(dailyId), 180);
+});
+</script>
+</body>
+</html>
