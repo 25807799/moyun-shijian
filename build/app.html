@@ -529,7 +529,8 @@ function buildFilters() {
   const dyns = DYN_ORDER.filter(d => POEMS.some(p => p.dynasty === d));
   $('#dyn-chips').innerHTML = ['全部', ...dyns].map(d =>
     `<button class="chip${state.dyn === d ? ' on' : ''}" data-dyn="${d}">${d}</button>`).join('');
-  $('#gen-chips').innerHTML = ['全部', '诗', '词', '曲'].map(g =>
+  const gens = ['诗', '词', '曲', '赋', '文'].filter(g => POEMS.some(p => p.genre === g));
+  $('#gen-chips').innerHTML = ['全部', ...gens].map(g =>
     `<button class="chip${state.gen === g ? ' on' : ''}" data-gen="${g}">${g}</button>`).join('');
   const authors = [...new Set(POEMS.map(p => p.author))].sort((a, b) => a.localeCompare(b, 'zh'));
   $('#author').innerHTML = ['全部', ...authors].map(a =>
