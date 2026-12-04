@@ -1,14 +1,14 @@
-/* Validate build/data1..5.js before assembly.
+/* Validate build/data*.js before assembly.
    Usage: node validate.js   (exit code 1 when errors found) */
 const fs = require('fs');
 const path = require('path');
 
-let src = '';
-for (let i = 1; i <= 5; i++) {
-  const f = path.join(__dirname, 'data' + i + '.js');
-  if (!fs.existsSync(f)) { console.error('missing ' + f); process.exit(1); }
-  src += fs.readFileSync(f, 'utf8') + '\n';
-}
+const DY = ['先秦', '汉', '魏', '晋', '南北朝', '唐', '五代', '宋', '元', '明', '清', '近现代'];
+const GEN = ['诗', '词', '曲', '赋', '文'];
+
+const { loadAll } = require('./load_data.js');
+const { files, src } = loadAll(__dirname);
+if (!files.length) { console.error('no data*.js found'); process.exit(1); }
 
 let POEMS;
 try {
@@ -18,8 +18,6 @@ try {
   process.exit(1);
 }
 
-const DY = ['先秦', '汉', '魏', '晋', '唐', '五代', '宋', '元', '清'];
-const GEN = ['诗', '词', '曲'];
 const errs = [];
 const warns = [];
 const seen = new Set();
@@ -35,11 +33,13 @@ POEMS.forEach((p, i) => {
   if (!Array.isArray(p.lines) || p.lines.length === 0) errs.push(at + ' lines[] is empty');
   if (p.dynasty && DY.indexOf(p.dynasty) < 0) errs.push(at + ' unknown dynasty: ' + p.dynasty);
   if (p.genre && GEN.indexOf(p.genre) < 0) errs.push(at + ' unknown genre: ' + p.genre);
-  if (p.split != null && (p.split <= 0 || p.split >= (p.lines || []).length)) errs.push(at + ' split out of range');
+  if (!p.prose && p.split != null && (p.split <= 0 || p.split >= (p.lines || []).length)) errs.push(at + ' split out of range');
   if (!Array.isArray(p.tags) || p.tags.length === 0) errs.push(at + ' tags[] is empty');
   if (!p.trans) errs.push(at + ' missing trans');
   if (!p.appreciation) errs.push(at + ' missing appreciation');
   if (p.pre != null && typeof p.pre !== 'string') errs.push(at + ' pre must be a string');
+  if (p.prose && p.genre !== '赋' && p.genre !== '文') errs.push(at + ' prose entry must be genre 赋/文');
+  if (!p.prose && (p.genre === '赋' || p.genre === '文')) errs.push(at + ' genre 赋/文 needs prose:true');
   if (!Array.isArray(p.notes) || p.notes.length === 0) {
     errs.push(at + ' notes[] is empty');
   } else {
@@ -47,23 +47,25 @@ POEMS.forEach((p, i) => {
     p.notes.forEach(n => {
       if (!Array.isArray(n) || n.length !== 2 || !n[0] || !n[1]) {
         errs.push(at + ' bad note entry ' + JSON.stringify(n));
-      } else if (hay.indexOf(n[0]) < 0) {
+      } else if (!p.prose && hay.indexOf(n[0]) < 0) {
         warns.push(at + ' note "' + n[0] + '" is not in title/lines (ok if it comes from 序)');
       }
     });
   }
   (p.lines || []).forEach(l => {
     if (typeof l !== 'string') errs.push(at + ' non-string line');
-    else if (l.length > 16) warns.push(at + ' long line (' + l.length + ' chars)');
+    else if (!p.prose && l.length > 16) warns.push(at + ' long line (' + l.length + ' chars)');
   });
 });
 
 const by = arr => arr.reduce((o, p) => { o[p] = (o[p] || 0) + 1; return o; }, {});
-console.log('POEMS ' + POEMS.length);
+console.log('POEMS ' + POEMS.length + '  (files: ' + files.join(', ') + ')');
 console.log('  dynasty ' + JSON.stringify(by(POEMS.map(p => p.dynasty))));
 console.log('  genre   ' + JSON.stringify(by(POEMS.map(p => p.genre))));
-warns.forEach(w => console.log('  warn  ' + w));
-errs.forEach(e => console.log('  ERROR ' + e));
+warns.slice(0, 40).forEach(w => console.log('  warn  ' + w));
+if (warns.length > 40) console.log('  ... ' + (warns.length - 40) + ' more warnings');
+errs.slice(0, 60).forEach(e => console.log('  ERROR ' + e));
+if (errs.length > 60) console.log('  ... ' + (errs.length - 60) + ' more errors');
 if (errs.length) {
   console.log('VALIDATION FAILED: ' + errs.length + ' error(s)');
   process.exit(1);

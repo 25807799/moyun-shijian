@@ -20,8 +20,9 @@ try {
 
 console.log('[2/2] 合成单文件 ...');
 let chunks = [];
-for (let i = 1; i <= 5; i++) {
-  chunks.push(fs.readFileSync(path.join(build, `data${i}.js`), 'utf8').trim());
+{
+  const { loadAll } = require(path.join(build, 'load_data.js'));
+  chunks = [loadAll(build).src];
 }
 const poems = chunks.join('\n');
 const tpl = fs.readFileSync(path.join(build, 'app.html'), 'utf8');
