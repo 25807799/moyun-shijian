@@ -56,7 +56,9 @@ tools/build.js        # 一键：校验 → 组装
 
 ## 字体
 
-页面内嵌了「霞鹜文楷」的子集（只含本站用到的 3683 个字符，woff2 约 950 KB），手机与电脑显示一致，不依赖系统是否安装楷体。字体为 SIL Open Font License 1.1，来源 <https://github.com/lxgw/LxgwWenKai>。
+全站用楷体：字体栈为 `"Kaiti SC", "STKaiti", "KaiTi", "楷体", "MoyunKai", serif`——电脑上装了楷体就用系统楷体（Windows 的「楷体」、macOS 的「Kaiti SC」），没装的设备（多数手机）回落到内嵌的「霞鹜文楷」Regular 子集（只含本站用到的 3683 个字符，woff2 约 850 KB），不会掉成黑体。
+
+内嵌字体为 SIL Open Font License 1.1，来源 <https://github.com/lxgw/LxgwWenKai>。系统楷体（KaiTi/STKaiti）是微软/华文的授权字体，不能合法嵌进网页分发，所以只作本机优先项。
 
 ## 许可
 

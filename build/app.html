@@ -13,8 +13,8 @@
   :root{
     --paper:#f4efe3; --paper-hi:#faf6ec; --ink:#26241f; --ink-2:#4b453b;
     --muted:#8a8172; --line:rgba(60,54,42,.16); --seal:#a63f32;
-    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
-    --kai:"MoyunKai","Kaiti SC","STKaiti","KaiTi","楷体",serif;
+    --serif:"Kaiti SC","STKaiti","KaiTi","楷体","MoyunKai",serif;
+    --kai:"Kaiti SC","STKaiti","KaiTi","楷体","MoyunKai",serif;
     --shadow:0 24px 60px -28px rgba(50,42,28,.45);
   }
   *{box-sizing:border-box}
@@ -148,11 +148,12 @@
   /* ---------- library ---------- */
   .lib-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:20px}
   .h2{
+    flex:0 0 auto; white-space:nowrap;
     margin:0; font-family:var(--kai); font-size:26px; font-weight:600; letter-spacing:.2em;
     display:flex; align-items:center;
   }
   .h2::before{content:""; width:4px; height:20px; background:var(--seal); margin-right:13px; border-radius:1px}
-  .sub{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.08em}
+  .sub{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.08em; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .sub b{font-family:var(--kai); font-size:15px; color:var(--ink-2); font-weight:600}
   .filters{
     display:flex; flex-direction:column; gap:13px; padding:20px 24px; margin-bottom:24px;
@@ -352,6 +353,7 @@
     .seal.big{position:static; margin:6px 0 0 auto; width:48px; height:48px; font-size:17px}
     footer{margin:52px 0 28px; flex-direction:column; gap:6px}
   }
+  @media (max-width:560px){ .sub-more{display:none} }
   @media (max-width:520px){
     .daily{padding:24px 18px}
     .daily::after{font-size:230px; bottom:-60px}
@@ -406,7 +408,7 @@
     <section class="library" aria-label="诗词库">
       <div class="lib-head">
         <h2 class="h2">诗词库</h2>
-        <p class="sub">共 <b id="count">0</b> / <span id="total">0</span> 首 · 注释 · 译文 · 赏析</p>
+        <p class="sub">共 <b id="count">0</b> / <span id="total">0</span> 首 <span class="sub-more">· 注释 · 译文 · 赏析</span></p>
       </div>
       <div class="filters">
         <div class="frow"><span class="flabel">朝代</span><div class="chips" id="dyn-chips"></div></div>
