@@ -7,6 +7,7 @@ const { execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const build = path.join(root, 'build');
 const OUT_NAME = '\u58a8\u97f5\u8bd7\u7b3a.html'; // 墨韵诗笺.html
+const outFile = path.join(root, OUT_NAME);
 
 console.log('[1/2] 校验数据 ...');
 try {
@@ -25,12 +26,7 @@ let chunks = [];
   chunks = [loadAll(build).src];
 }
 const poems = chunks.join('\n');
-const tpl = fs.readFileSync(path.join(build, 'app.html'), 'utf8');
-if (tpl.indexOf('/*__POEMS__*/') < 0) {
-  console.error('app.html 里找不到 POEMS 占位符，已中止。');
-  process.exit(1);
-}
-const html = tpl.replace('/*__POEMS__*/', poems);
-const outFile = path.join(root, OUT_NAME);
-fs.writeFileSync(outFile, html, 'utf8');
+const { assemble } = require(path.join(build, 'assemble.js'));
+const { html } = assemble(build, outFile);
+
 console.log('完成：' + outFile + '（' + html.length + ' 字符）');

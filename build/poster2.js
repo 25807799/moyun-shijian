@@ -631,6 +631,71 @@
       layoutText(c, p, th, rnd);
     }
   };
+  /* ---------- 赋 / 文：横排笺纸 ---------- */
+  const PROSE_DATE = '丙午年冬';
+  function layoutProse(c, p, th, rnd) {
+    const x0 = 132, x1 = W - 132;
+    const maxW = x1 - x0;
+    const y0 = 320;
+    const fs = p.lines.length > 6 ? 24.5 : 26.5;
+    const lh = fs * 1.98;
+
+    htext(c, p.title, W / 2, 196, p.title.length > 14 ? 34 : 42, th.ink, { align: 'center', weight: '600' });
+    htext(c, [p.dynasty, p.author].filter(Boolean).join(' · '), W / 2, 246, 20, th.muted, { align: 'center' });
+
+    c.save();
+    c.font = fs + 'px ' + F_KAI;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = th.ink;
+
+    const lines = [];
+    for (const raw of p.lines) {
+      const text = String(raw || '').replace(/\s+/g, '');
+      if (!text) { lines.push(''); continue; }
+      let buf = '　　';
+      for (const ch of text) {
+        const tt = buf + ch;
+        if (c.measureText(tt).width > maxW && buf !== '　　') { lines.push(buf); buf = ch; }
+        else buf = tt;
+      }
+      lines.push(buf);
+    }
+
+    c.strokeStyle = 'rgba(150,58,44,.13)';
+    c.lineWidth = .8;
+    for (let i = 0; i <= Math.floor((1306 - y0) / lh) + 1; i++) {
+      const y = y0 + i * lh - fs * 1.28;
+      c.beginPath(); c.moveTo(x0 - 18, y); c.lineTo(x1 + 18, y); c.stroke();
+    }
+
+    let y = y0;
+    for (const line of lines) {
+      if (y > 1300) break;
+      c.fillText(line, x0, y);
+      y += lh;
+    }
+    c.restore();
+
+    vtext(c, PROSE_DATE, 84, 1216, 17, th.muted, { spacing: 26 });
+    seal(c, W - 128, 1264, 62, '墨韵', th.seal || th.ink, rnd, { chars: '墨韵' });
+  }
+
+  /* 按题材挑一张纸 */
+  function pickTheme(p) {
+    const t = (p.tags || []).join(' ') + ' ' + (p.title || '') + ' ' + (p.form || '');
+    if (/豪放|怀古|壮志|英雄|战场|悲壮/.test(t)) return 'heroic';
+    if (/边塞|塞外|从军|征战|关山|戍边|沙场/.test(t)) return 'frontier';
+    if (/梅|雪|咏物|兰|菊/.test(t)) return 'plum';
+    if (/送别|离别|别情|思乡|怀人|闺怨|悼亡/.test(t)) return 'farewell';
+    if (/江|湖|浪|潮|水|海/.test(t)) return 'water';
+    if (/月|夜|秋|霜/.test(t)) return 'moon';
+    if (/山|田|园|村|隐居|禅|寺/.test(t)) return 'mountain';
+    if (/春|花|燕|柳|新晴/.test(t)) return 'spring';
+    if (/秋|枫|露|寒|暮/.test(t)) return 'autumn';
+    return 'warm';
+  }
+
   /* ---------- 入口 ---------- */
   function draw(canvas, poem, opts) {
     opts = opts || {};
@@ -638,12 +703,18 @@
     const c = canvas.getContext('2d');
     c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     const rnd = rngOf(poem.id || poem.title || 'seal');
-    const themeName = opts.theme || poem.theme || 'moon';
+    const themeName = opts.theme || poem.theme || pickTheme(poem);
     const th = PAPER[themeName] || PAPER.moon;
 
     c.clearRect(0, 0, W, H);
     paper(c, th, rnd);
     frame(c, th);
+
+    if (poem.prose) {
+      layoutProse(c, poem, th, rnd);
+      grain(c, rnd);
+      return canvas;
+    }
 
     const compose = COMPOSE[poem.id];
     if (compose) compose(c, poem, th, rnd);
