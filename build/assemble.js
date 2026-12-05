@@ -13,7 +13,8 @@ function spliceEngine(tpl, engine) {
   return tpl.slice(0, start) + engine.trim() + tpl.slice(end + 5);
 }
 
-function assemble(build, outFile) {
+function assemble(build, outFile, opts) {
+  opts = opts || {};
   const tpl0 = fs.readFileSync(path.join(build, 'app.html'), 'utf8');
   const engine = fs.readFileSync(path.join(build, 'poster2.js'), 'utf8');
   let html = spliceEngine(tpl0, engine);
@@ -23,7 +24,18 @@ function assemble(build, outFile) {
   html = html.replace('/*__POEMS__*/', src);
 
   const fontCss = path.join(build, 'font-face.css');
-  if (fs.existsSync(fontCss)) html = html.replace('/*__FONT__*/', fs.readFileSync(fontCss, 'utf8'));
+  if (fs.existsSync(fontCss)) {
+    let css;
+    if (opts.fontMode === 'external') {
+      css = '@font-face{font-family:"MoyunKai";src:url("moyun-kai.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}';
+      const srcFont = path.join(build, '..', 'fonts', 'moyun-kai-regular.woff2');
+      const dst = path.join(path.dirname(outFile), 'moyun-kai.woff2');
+      if (fs.existsSync(srcFont)) fs.copyFileSync(srcFont, dst);
+    } else {
+      css = fs.readFileSync(fontCss, 'utf8');
+    }
+    html = html.replace('/*__FONT__*/', css);
+  }
 
   fs.writeFileSync(outFile, html, 'utf8');
   return { html, files };
@@ -34,6 +46,6 @@ module.exports = { assemble, spliceEngine };
 if (require.main === module) {
   const build = process.argv[2] || path.join(__dirname);
   const out = process.argv[3];
-  const r = assemble(build, out);
+  const r = assemble(build, out, { fontMode: process.argv[4] || 'inline' });
   console.log('assembled ' + r.html.length + ' chars, ' + r.files.length + ' chunks');
 }

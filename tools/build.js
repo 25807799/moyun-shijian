@@ -27,6 +27,6 @@ let chunks = [];
 }
 const poems = chunks.join('\n');
 const { assemble } = require(path.join(build, 'assemble.js'));
-const { html } = assemble(build, outFile);
+const { html } = assemble(build, outFile, { fontMode: 'external' });
 
 console.log('完成：' + outFile + '（' + html.length + ' 字符）');
