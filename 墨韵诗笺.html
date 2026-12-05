@@ -135,7 +135,7 @@
   .vpoem{
     writing-mode:vertical-rl; text-orientation:upright;
     font-family:var(--kai); font-size:20px; letter-spacing:.16em;
-    color:#1e1c18; max-height:330px; max-width:100%; overflow:hidden;
+    color:#1e1c18; height:330px; line-height:1; max-width:100%; overflow:hidden;
   }
   .vline{margin-left:.95em}
   .vline:first-child{margin-left:0}
@@ -321,7 +321,7 @@
   @media (max-width:920px){
     .daily{grid-template-columns:1fr; gap:26px; padding:34px 30px}
     .daily-poem{justify-content:center; align-items:flex-start; min-height:auto; margin-top:4px}
-    .vpoem{max-height:290px; font-size:17px}
+    .vpoem{height:290px; font-size:17px}
     .d-ex{display:none}
     .search{min-width:200px}
   }
