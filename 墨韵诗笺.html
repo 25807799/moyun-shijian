@@ -2378,6 +2378,13 @@ function closeOverlay(el) {
   syncLock();
 }
 
+/* 一次性关掉诗笺预览与诗词详情，回到列表 */
+function closeAllSheets() {
+  document.getElementById('poster-overlay').hidden = true;
+  document.getElementById('overlay').hidden = true;
+  syncLock();
+}
+
 function syncLock() {
   const any = !$('#overlay').hidden || !$('#poster-overlay').hidden;
   document.body.classList.toggle('lock', any);
@@ -3160,7 +3167,7 @@ $('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) c
 $('#s-fav').addEventListener('click', () => current && toggleFav(current.id));
 $('#s-poster').addEventListener('click', openPoster);
 $('#p-close').addEventListener('click', () => closeOverlay($('#poster-overlay')));
-$('#p-back').addEventListener('click', () => closeOverlay($('#poster-overlay')));
+$('#p-back').addEventListener('click', closeAllSheets);
 $('#poster-overlay').addEventListener('click', e => { if (e.target === $('#poster-overlay')) closeOverlay($('#poster-overlay')); });
 
 $('#s-note').addEventListener('input', e => {
