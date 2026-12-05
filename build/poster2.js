@@ -43,6 +43,7 @@
 
   /* ---------- 纸 ---------- */
   const PAPER = {
+    page:     { top: '#f7f2e6', mid: '#f4efe3', bot: '#ece5d5', fiber: '#8a7d66', edge: '#8a7a5e', ink: '#26241f', soft: '#5c5344', muted: '#8a8172', seal: '#a63f32' },
     moon:     { top: '#eef3f4', mid: '#f2f6f6', bot: '#e6eeef', fiber: '#8b9aa0', edge: '#8a7a5e', ink: '#1b2733', soft: '#4d6270', muted: '#6d7d86', seal: '#a5382b' },
     heroic:   { top: '#f6f0e0', mid: '#f4eeda', bot: '#eee4cb', fiber: '#9a8763', edge: '#8b6f45', ink: '#241f17', soft: '#5c503a', muted: '#7c6a4c', seal: '#a83a28' },
     farewell: { top: '#edf1f0', mid: '#f0f3f1', bot: '#e3eae7', fiber: '#8a9a94', edge: '#7f7a62', ink: '#1f2b2c', soft: '#4b5f5f', muted: '#6d7f7c', seal: '#a63c2c' }
